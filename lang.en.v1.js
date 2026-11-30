@@ -150,6 +150,6 @@ I18n.add("en", {
   "パソコンやスマホの設定に合わせる": "Follow your device's setting",
   "シーンメーカー・キャラクター一括メーカー・シナリオテキストメーカーは、どうなりましたか？":
     "What happened to the Scene Maker, Character Batch Maker and Scenario Text Maker?",
-  "2026年11月30日（月）で公開を終了します（このページからのリンクは外しました）。ルームデータを ZIP で書き出す機能（ルームデータのエクスポート）はココフォリアの有料プラン（CCFOLIA PRO）の機能で、3 つのツールはそれと同じ形式のデータを無料で作れてしまうため、運営からのご連絡を受け、公式の有料機能に配慮して取り下げることにしました。これまでに作ったデータは、そのまま使えます。使ってくださった皆さま、ありがとうございました。":
-    "They are available until November 30, 2026, and will then be withdrawn (the links on this page have been removed). Exporting room data as a ZIP (Export room data) is a feature of CCFOLIA's paid plan, CCFOLIA PRO. Because the three tools make data in the same format for free, they are being withdrawn at the request of the CCFOLIA team, out of respect for this official paid feature. Data you have already made can still be used as is. Thank you to everyone who used them.",
+  "2026年11月30日で公開を終了しました。ルームデータを ZIP で書き出す機能（ルームデータのエクスポート）はココフォリアの有料プラン（CCFOLIA PRO）の機能で、3 つのツールはそれと同じ形式のデータを無料で作れてしまうため、運営からのご連絡を受け、公式の有料機能に配慮して取り下げました。これまでに作ったデータは、そのまま使えます。使ってくださった皆さま、ありがとうございました。":
+    "They were available until November 30, 2026, and have now been withdrawn. Exporting room data as a ZIP (Export room data) is a feature of CCFOLIA's paid plan, CCFOLIA PRO. Because the three tools made data in the same format for free, they were withdrawn at the request of the CCFOLIA team, out of respect for this official paid feature. Data you have already made can still be used as is. Thank you to everyone who used them.",
 });
