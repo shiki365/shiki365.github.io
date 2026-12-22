@@ -14,6 +14,7 @@
  * The printer finder's card is a drawn sample without printer names or prices (on purpose: prices change).
  * Needs Node, Playwright (npm i playwright), python3 with Pillow, and Japanese fonts with a bold weight
  * (Yu Gothic UI on Windows; on Linux: fonts-noto-cjk). Previews use Google Fonts, so it needs the network.
+ * With an installed browser instead of Playwright's own: CHANNEL=msedge. Another Python: PYTHON=<path to python.exe>.
  */
 "use strict";
 const { chromium } = require("playwright");
@@ -25,6 +26,7 @@ const { serve } = require("./serve.js");
 
 const HUB = path.resolve(__dirname, "../../.."), WORK = path.dirname(HUB);
 const wanted = process.argv.slice(2);
+const PYTHON = process.env.PYTHON || "python3";
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "ogp-"));
 const dataUrl = buf => "data:image/png;base64," + buf.toString("base64");
 
@@ -109,7 +111,7 @@ const HUB_DOUJIN = {
 // A part of a PNG as a data URL (Pillow, as in thumb()).
 function cutOut(src, box) {
   const out = path.join(tmp, "cut-" + box.join("-") + ".png");
-  execFileSync("python3", ["-I", "-c", "import sys\nfrom PIL import Image\nImage.open(sys.argv[1]).crop(tuple(int(v) for v in sys.argv[3:7])).save(sys.argv[2])",
+  execFileSync(PYTHON, ["-I", "-c", "import sys\nfrom PIL import Image\nImage.open(sys.argv[1]).crop(tuple(int(v) for v in sys.argv[3:7])).save(sys.argv[2])",
     src, out, ...box.map(String)]);
   return dataUrl(fs.readFileSync(out));
 }
@@ -154,7 +156,7 @@ const SHORT_PORTRAIT = async pg => {
 
 // Pictures drawn for the tools that need one: two portraits and a book cover (front and back).
 function drawPictures() {
-  execFileSync("python3", ["-I", "-c", `
+  execFileSync(PYTHON, ["-I", "-c", `
 import sys
 from PIL import Image, ImageDraw, ImageFilter
 out = sys.argv[1]
@@ -193,6 +195,26 @@ cover("front", 0); cover("back", 1)
 // ---------------------------------------------------------------- the cards
 
 const CARDS = {
+  "npc-piece-maker": async (b, base) => {
+    // Invented NPCs in two ways of writing (a scenario's data as a PDF copy breaks it, and short notes); not from any scenario.
+    const pg = await openTool(b, base + "npc-piece-maker/", 1100);
+    await pg.fill("#memo", ["■黒井 誠（くろい まこと）　古書店の店主", "STR:13　POW:15　D EX:1 1　DB:+1D4", "耐久力13　MP15　SAN62", "〈目星〉60％、〈図書館〉成功値80",
+      "こぶし 60% ダメージ 1D3+DB", "", "黒い影 ×3", "HP 20 / 回避 40 / かぎ爪 70 1d6+1d4"].join("\n"));
+    await pg.waitForTimeout(500);
+    await pg.click("#chars tr:nth-child(1) td.title"); await settle(pg);
+    // The box and the chosen piece, each laid over the page in the shape of the card's pictures (2:1) and without its own frame.
+    const part = async (sel, width) => {
+      const style = await pg.addStyleTag({ content: `${sel} { position: fixed !important; inset: 0 auto auto 0; z-index: 99; margin: 0 !important; width: ${width}px !important; height: ${width / 2}px !important;
+        min-height: 0 !important; border: 0 !important; border-radius: 0 !important; resize: none !important; overflow: hidden !important; } #memo { padding: 8px 14px !important; }` });
+      await pg.$eval(sel, e => { if (e.scrollHeight > e.clientHeight) throw new Error("does not fit: " + e.id); e.scrollTop = 0; e.blur(); });
+      const src = dataUrl(await pg.screenshot({ clip: { x: 0, y: 0, width, height: width / 2 } }));
+      await style.evaluate(e => e.remove());
+      return src;
+    };
+    return { kicker: "ココフォリアの駒（NPC）", title: "NPC駒メーカー", tagline: "シナリオの NPC を貼るだけで、ステータスとチャットパレットの入った駒に",
+      foot: "何体でもまとめて読み取り・<b>無料</b>・登録不要", url: "shiki365.github.io/npc-piece-maker",
+      shots: [{ src: await part("#memo", 376), cap: "書き方が違っても、貼るだけ（PDF のコピーでも）" }, { src: await part("#sheet", 440), cap: "駒をコピーして、盤面で Ctrl+V" }] };
+  },
   "chat-window-maker": async (b, base) => {
     const pg = await openTool(b, base + "chat-window-maker/");
     const shots = await presetShots(pg, [["dicebox", "ダイスウィンドウ", "main"], ["secretLetter", "秘匿チャット（手紙）", "secret"], ["secretHud", "秘匿通信（SF）", "secret"]], { tab: "window" });
@@ -363,7 +385,7 @@ async function render(browser, card, file) {
 
 // 640x336 WebP for the hub's cards, as _dev/make-thumbs.py makes them.
 function thumb(src, name) {
-  execFileSync("python3", ["-I", "-c", `
+  execFileSync(PYTHON, ["-I", "-c", `
 import sys
 from PIL import Image
 im = Image.open(sys.argv[1]).convert("RGB")
@@ -379,7 +401,7 @@ im.resize((640, 336), Image.Resampling.LANCZOS).save(sys.argv[2], "WEBP", qualit
 (async () => {
   drawPictures();
   const server = await serve(WORK);
-  const browser = await chromium.launch();
+  const browser = await chromium.launch({ channel: process.env.CHANNEL || undefined });
   const names = Object.keys(CARDS).filter(n => !wanted.length || wanted.includes(n));
   for (const name of names) {
     const card = await CARDS[name](browser, server.url);

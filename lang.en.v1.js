@@ -28,6 +28,13 @@ I18n.add("en", {
   "ソースコード（GitHub）": "Source code (GitHub)",
   "BOOTH で見る": "See it on BOOTH",
 
+  "NPC駒メーカー": "NPC Piece Maker",
+  "シナリオの NPC を、ココフォリアの駒にしたい": "Turning a scenario's NPCs into CCFOLIA pieces",
+  "シナリオの NPC のデータを貼るか、数行のメモで打つと、ステータスやチャットパレットの入った駒になります。技能値の書き方がシナリオごとに違っても、PDF からのコピーで崩れていても読み取ります。何体かをまとめて読み取ることも、「×3」で同じ敵を増やすこともできます。あとは、できた駒を 1 体ずつコピーして、盤面に貼り付けるだけです。":
+    "Paste a scenario's NPC data, or type a few lines of notes, and it becomes a piece with its status and chat palette filled in. It reads the skill values even when every scenario writes them differently or a copy from a PDF has broken them up. Several NPCs can be read at once, and \"x3\" makes copies of the same enemy. Then just copy the pieces one at a time and paste them on the board.",
+  "ココフォリアの駒（ステータス・パラメータ・チャットパレット入り。画像は貼ったあとに選びます）": "CCFOLIA pieces (with status, parameters and chat palette; the image is chosen after pasting)",
+  "ココフォリアの盤面（Ctrl+V で貼り付け）": "CCFOLIA's board (paste with Ctrl+V)",
+
   "メッセージボックスメーカー": "Message Box Maker",
   "配信画面に、立ち絵つきの台詞をノベルゲームのように出したい": "Showing lines with portraits on stream, like a visual novel",
   "ココフォリアで発言するとルーム画面の下に出る、立ち絵つきのメッセージボックスを、OBS に好きなデザインで映すための CSS を作ります。ルームの盤面や駒は消えて、メッセージボックスだけが映ります。ひな形 7 種（ノベルゲーム・古い紙・SF など）から、箱・名前の札・文字・立ち絵の置き方を選び、プレビューで発言を送って確かめてからコピーできます。":
@@ -74,11 +81,11 @@ I18n.add("en", {
     "The browser tools all work in much the same way. For Zaishitsutou, see the README in the download.",
   "インストールも会員登録もいりません。": "No install and no sign-up.",
   "ひな形を選んで、色や形を変える": "Pick a template and change colors and shapes",
-  "変えた結果は、その場でプレビューに出ます。":
-    "Every change shows in the preview at once.",
+  "変えた結果は、その場でプレビューに出ます。（NPC駒メーカーは、NPC のデータを貼ります）":
+    "Every change shows in the preview at once. (In the NPC Piece Maker, you paste the NPC data.)",
   "保存して、ココフォリアや OBS に入れる": "Save it and put it into CCFOLIA or OBS",
-  "設定のしかたは、各ツールの画面の下に書いてあります。":
-    "Each tool explains the setup at the bottom of its page.",
+  "設定のしかたは、各ツールの画面の下に書いてあります。（NPC駒メーカーは、駒をコピーして、ココフォリアの盤面に貼り付けます）":
+    "Each tool explains the setup at the bottom of its page. (With the NPC Piece Maker, you copy a piece and paste it on CCFOLIA's board.)",
 
   "質問を押すと答えが開きます。": "Click a question to see the answer.",
   "お金はかかりますか？": "Does it cost anything?",
@@ -91,23 +98,23 @@ I18n.add("en", {
   "読み込んだ画像や入力した内容は、どこかに送られますか？": "Are my images or input sent anywhere?",
   "ブラウザで使うツールでは、送られません。処理はすべて、お使いのブラウザの中だけで行われます。": "Not with the browser tools. Everything happens inside your own browser.",
   "作りかけのデザインは残りますか？": "Is my unfinished work kept?",
-  "前景フレームメーカー・ステータスバーメーカーは、作業中の内容をブラウザに自動で保存します。次に同じブラウザで開くと続きから始まります。":
-    "The Foreground Frame Maker and Status Bar Maker save your work in the browser automatically, so you carry on where you left off when you open them again in the same browser.",
+  "NPC駒メーカー・前景フレームメーカー・ステータスバーメーカーは、作業中の内容をブラウザに自動で保存します。次に同じブラウザで開くと続きから始まります。":
+    "The NPC Piece Maker, Foreground Frame Maker and Status Bar Maker save your work in the browser automatically, so you carry on where you left off when you open them again in the same browser.",
   "別のパソコンやブラウザで続けたいときは、ツールの中でプロジェクトファイルを保存し、移った先で読み込んでください。":
     "To continue on another computer or browser, save a project file in the tool and open it there.",
   "スマホでも使えますか？": "Can I use them on a phone?",
   "ブラウザで使うツールは設定の項目が多いため、画面の広いパソコンでの利用をおすすめします。": "The browser tools have many settings, so a computer with a wide screen is recommended.",
   "ココフォリアや Discord の公式ツールですか？": "Are these official CCFOLIA or Discord tools?",
-  "いいえ。個人が作った非公式のツールで、ココフォリアや Discord をはじめ、いずれのサービスとも関係ありません。ココフォリアの画面の作りが変わると、ステータスバー・チャットウィンドウ・メッセージボックスの表示が崩れることがあります。":
-    "No. They are unofficial tools made by one person, not connected with CCFOLIA, Discord or any other service. If CCFOLIA's page changes, the status bars, chat windows and message boxes may break.",
+  "いいえ。個人が作った非公式のツールで、ココフォリアや Discord をはじめ、いずれのサービスとも関係ありません。ココフォリアの画面の作りが変わると、ステータスバー・チャットウィンドウ・メッセージボックスの表示が崩れることがあります。NPC駒メーカーは、ココフォリアが公開している貼り付けの形（ベータ版）が変わると、貼れなくなることがあります。":
+    "No. They are unofficial tools made by one person, not connected with CCFOLIA, Discord or any other service. If CCFOLIA's page changes, the status bars, chat windows and message boxes may break. If the paste format that CCFOLIA has published (beta) changes, pieces from the NPC Piece Maker may no longer paste.",
   "不具合を見つけたとき、要望があるときは？": "I found a bug, or I have a request.",
   "このページのいちばん下の「<a href=\"#contact\">不具合の報告・感想</a>」から送れます。どれも匿名で、Google アカウントもいりません。":
     "Use \"<a href=\"#contact\">Bug reports and feedback</a>\" at the bottom of this page. Everything is anonymous, and no Google account is needed.",
 
   "どれも匿名で送れます。Google アカウントもいりません。": "Everything is anonymous, and no Google account is needed. The forms are in Japanese, but you are welcome to write in English.",
   "ブラウザのツールの不具合": "Browser tool bugs",
-  "メッセージボックスメーカー・ステータスバーメーカー・チャットウィンドウメーカー・前景フレームメーカー・場面転換素材メーカーで、うまく動かないところを見つけたときに。":
-    "When something does not work in the Message Box Maker, Status Bar Maker, Chat Window Maker, Foreground Frame Maker or Scene Transition Maker. Translation errors too.",
+  "NPC駒メーカー・メッセージボックスメーカー・ステータスバーメーカー・チャットウィンドウメーカー・前景フレームメーカー・場面転換素材メーカーで、うまく動かないところを見つけたときに。":
+    "When something does not work in the NPC Piece Maker, Message Box Maker, Status Bar Maker, Chat Window Maker, Foreground Frame Maker or Scene Transition Maker. Translation errors too.",
   "報告フォームを開く": "Open the report form",
   "在室灯の不具合・動作報告": "Zaishitsutou bugs and reports",
   "うまく動いた報告も大歓迎です。どの環境で動いたかが分かるだけで、とても助かります。": "\"It works\" reports are very welcome too. Just knowing which setup it ran on helps a lot.",
@@ -136,6 +143,8 @@ I18n.add("en", {
   "TRPG・マダミス": "TRPG & murder mystery",
   "同人誌づくり": "Making doujinshi",
   "ブラウザのツールは": "Browser tools:",
+  "セッションの準備をする": "Get ready for a session",
+  "シナリオの NPC を、ココフォリアの盤面に置ける駒にします。": "Turn a scenario's NPCs into pieces for CCFOLIA's board.",
   "盤面の素材を作る": "Materials for the board",
   "配信画面に映す": "Show it on stream",
   "盤面に重ねる枠や、場面を切り替える動く画像を作ります。": "Frames to lay over the board, and animated images for scene changes.",
@@ -152,4 +161,6 @@ I18n.add("en", {
     "What happened to the Scene Maker, Character Batch Maker and Scenario Text Maker?",
   "2026年11月30日で公開を終了しました。ルームデータを ZIP で書き出す機能（ルームデータのエクスポート）はココフォリアの有料プラン（CCFOLIA PRO）の機能で、3 つのツールはそれと同じ形式のデータを無料で作れてしまうため、運営からのご連絡を受け、公式の有料機能に配慮して取り下げました。これまでに作ったデータは、そのまま使えます。使ってくださった皆さま、ありがとうございました。":
     "They were available until November 30, 2026, and have now been withdrawn. Exporting room data as a ZIP (Export room data) is a feature of CCFOLIA's paid plan, CCFOLIA PRO. Because the three tools made data in the same format for free, they were withdrawn at the request of the CCFOLIA team, out of respect for this official paid feature. Data you have already made can still be used as is. Thank you to everyone who used them.",
+  "NPC の駒は、ココフォリアが公開している貼り付け機能を使う別のツール「NPC駒メーカー」で作れます（ルームデータは作りません）。":
+    "NPC pieces can be made with a separate tool, the NPC Piece Maker, which uses the paste feature that CCFOLIA has published (it does not make room data).",
 });

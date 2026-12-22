@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <script src="i18n.v1.js"></script>
-<script src="lang.en.v1.js?v=5"></script>
-<script src="lang.ko.v1.js?v=5"></script>
+<script src="lang.en.v1.js?v=6"></script>
+<script src="lang.ko.v1.js?v=6"></script>
 <script src="theme.v1.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>shiki365 のツール置き場 | TRPG・マダミスのオンセ・配信で使える無料ツール</title>
-<meta name="description" content="TRPG やマダミスのオンラインセッション・配信で使う無料ツールの一覧です。場面転換のアニメーション、ココフォリアの前景に使う枠、OBS に映すステータスバー、Discord 連動のルームプレートなど。">
+<meta name="description" content="TRPG やマダミスのオンラインセッション・配信で使う無料ツールの一覧です。シナリオの NPC の駒づくり、場面転換のアニメーション、ココフォリアの前景に使う枠、OBS に映すステータスバー、Discord 連動のルームプレートなど。">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="shiki365 のツール置き場">
 <meta property="og:title" content="shiki365 のツール置き場">
@@ -218,13 +218,40 @@
       <li>画像や入力内容はどこにも送られません</li>
     </ul>
     <ul class="jump" aria-label="このページの中の案内">
+      <li><a href="#prep">セッションの準備をする</a></li>
       <li><a href="#assets">盤面の素材を作る</a></li>
       <li><a href="#stream">配信画面に映す</a></li>
       <li><a href="#faq">よくある質問</a></li>
       <li><a href="#contact">不具合の報告・感想</a></li>
     </ul>
-    <p class="en-note" lang="en" data-lang-only="ja">Free tools for CCFOLIA and online TRPG / murder-mystery streaming: makers for foreground frames and scene-transition animations, and OBS status bars, chat windows and message boxes, plus a small app you download to link OBS with Discord. The browser tools need no sign-up and no install, and nothing you make is uploaded. Tools for making doujinshi (printed self-published books) are on the second tab. This page and all the browser tools are also in English and Korean (see the language links at the top).</p>
+    <p class="en-note" lang="en" data-lang-only="ja">Free tools for CCFOLIA and online TRPG / murder-mystery streaming: a maker that turns a scenario's NPC data into CCFOLIA pieces, makers for foreground frames and scene-transition animations, and OBS status bars, chat windows and message boxes, plus a small app you download to link OBS with Discord. The browser tools need no sign-up and no install, and nothing you make is uploaded. Tools for making doujinshi (printed self-published books) are on the second tab. This page and all the browser tools are also in English and Korean (see the language links at the top).</p>
   </div>
+
+  <section id="prep" aria-labelledby="prep-title">
+    <h2 id="prep-title">セッションの準備をする</h2>
+    <p class="section-note">シナリオの NPC を、ココフォリアの盤面に置ける駒にします。</p>
+
+    <ul class="tools">
+      <li class="tool">
+        <a class="thumb" href="https://shiki365.github.io/npc-piece-maker/" tabindex="-1" aria-hidden="true">
+          <img src="thumbs/npc-piece-maker.webp" alt="" width="640" height="336" decoding="async">
+        </a>
+        <div class="tool-body">
+          <h3><a href="https://shiki365.github.io/npc-piece-maker/">NPC駒メーカー</a></h3>
+          <p class="when"><span>こんなときに</span>シナリオの NPC を、ココフォリアの駒にしたい</p>
+          <p class="desc">シナリオの NPC のデータを貼るか、数行のメモで打つと、ステータスやチャットパレットの入った駒になります。技能値の書き方がシナリオごとに違っても、PDF からのコピーで崩れていても読み取ります。何体かをまとめて読み取ることも、「×3」で同じ敵を増やすこともできます。あとは、できた駒を 1&nbsp;体ずつコピーして、盤面に貼り付けるだけです。</p>
+          <dl class="spec">
+            <dt>作れるもの</dt><dd>ココフォリアの駒（ステータス・パラメータ・チャットパレット入り。画像は貼ったあとに選びます）</dd>
+            <dt>使う場所</dt><dd>ココフォリアの盤面（Ctrl+V で貼り付け）</dd>
+          </dl>
+          <div class="actions">
+            <a class="btn" href="https://shiki365.github.io/npc-piece-maker/">ツールを開く</a>
+            <a class="sub" href="https://github.com/shiki365/npc-piece-maker">ソースコード（GitHub）</a>
+          </div>
+        </div>
+      </li>
+    </ul>
+  </section>
 
   <section id="assets" aria-labelledby="assets-title">
     <h2 id="assets-title">盤面の素材を作る</h2>
@@ -360,8 +387,8 @@
     <p class="section-note">ブラウザで使うツールは、どれもだいたい同じ手順です。在室灯の使い方は、配布ファイルに入っている説明書（README）を見てください。</p>
     <ol class="steps">
       <li><b>ツールを開く</b><span>インストールも会員登録もいりません。</span></li>
-      <li><b>ひな形を選んで、色や形を変える</b><span>変えた結果は、その場でプレビューに出ます。</span></li>
-      <li><b>保存して、ココフォリアや OBS に入れる</b><span>設定のしかたは、各ツールの画面の下に書いてあります。</span></li>
+      <li><b>ひな形を選んで、色や形を変える</b><span>変えた結果は、その場でプレビューに出ます。（NPC駒メーカーは、NPC のデータを貼ります）</span></li>
+      <li><b>保存して、ココフォリアや OBS に入れる</b><span>設定のしかたは、各ツールの画面の下に書いてあります。（NPC駒メーカーは、駒をコピーして、ココフォリアの盤面に貼り付けます）</span></li>
     </ol>
   </section>
 
@@ -384,7 +411,7 @@
       </details>
       <details>
         <summary>作りかけのデザインは残りますか？</summary>
-        <p>前景フレームメーカー・ステータスバーメーカーは、作業中の内容をブラウザに自動で保存します。次に同じブラウザで開くと続きから始まります。</p>
+        <p>NPC駒メーカー・前景フレームメーカー・ステータスバーメーカーは、作業中の内容をブラウザに自動で保存します。次に同じブラウザで開くと続きから始まります。</p>
         <p>別のパソコンやブラウザで続けたいときは、ツールの中でプロジェクトファイルを保存し、移った先で読み込んでください。</p>
       </details>
       <details>
@@ -393,7 +420,7 @@
       </details>
       <details>
         <summary>ココフォリアや Discord の公式ツールですか？</summary>
-        <p>いいえ。個人が作った非公式のツールで、ココフォリアや Discord をはじめ、いずれのサービスとも関係ありません。ココフォリアの画面の作りが変わると、ステータスバー・チャットウィンドウ・メッセージボックスの表示が崩れることがあります。</p>
+        <p>いいえ。個人が作った非公式のツールで、ココフォリアや Discord をはじめ、いずれのサービスとも関係ありません。ココフォリアの画面の作りが変わると、ステータスバー・チャットウィンドウ・メッセージボックスの表示が崩れることがあります。NPC駒メーカーは、ココフォリアが公開している貼り付けの形（ベータ版）が変わると、貼れなくなることがあります。</p>
       </details>
       <details>
         <summary>不具合を見つけたとき、要望があるときは？</summary>
@@ -402,6 +429,7 @@
       <details>
         <summary>シーンメーカー・キャラクター一括メーカー・シナリオテキストメーカーは、どうなりましたか？</summary>
         <p>2026年11月30日で公開を終了しました。ルームデータを ZIP で書き出す機能（ルームデータのエクスポート）はココフォリアの有料プラン（CCFOLIA PRO）の機能で、3 つのツールはそれと同じ形式のデータを無料で作れてしまうため、運営からのご連絡を受け、公式の有料機能に配慮して取り下げました。これまでに作ったデータは、そのまま使えます。使ってくださった皆さま、ありがとうございました。</p>
+        <p>NPC の駒は、ココフォリアが公開している貼り付け機能を使う別のツール「NPC駒メーカー」で作れます（ルームデータは作りません）。</p>
       </details>
     </div>
   </section>
@@ -412,7 +440,7 @@
     <ul class="contact">
       <li>
         <h3>ブラウザのツールの不具合</h3>
-        <p>メッセージボックスメーカー・ステータスバーメーカー・チャットウィンドウメーカー・前景フレームメーカー・場面転換素材メーカーで、うまく動かないところを見つけたときに。</p>
+        <p>NPC駒メーカー・メッセージボックスメーカー・ステータスバーメーカー・チャットウィンドウメーカー・前景フレームメーカー・場面転換素材メーカーで、うまく動かないところを見つけたときに。</p>
         <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSdXyHj5EYg-6JEV71orw61fyTTml3Cy9D-BP_EuuMHX6oUNcQ/viewform">報告フォームを開く</a>
       </li>
       <li>

@@ -1,0 +1,157 @@
+  /* ---- This tool only (NPC piece maker): the NPC's text on the left and the pieces on the right, so what is
+     typed and what comes out of it are seen side by side. The copy bar is where the work ends, so it stays in
+     view: at the top of the right column, or at the bottom of the window on a narrow screen. */
+  :root { --note-line: #3f4470; --note-bg: #1f2135; --note-fg: #c9ccff; --warn-line: #6b5230; --warn-bg: #2a2218;
+          --read-line: #2f5b55; --read-fg: #8fdcd1; }
+  @media (prefers-color-scheme: light) { :root:not([data-theme=dark]) {
+    --note-line: #b9b7ae; --note-bg: #f4f3ee; --note-fg: #1d1c19; --warn-line: #d9b98a; --warn-bg: #fbf1e2;
+    --read-line: #9fcbc3; --read-fg: #0b5c50; } }
+  :root[data-theme=light] { --note-line: #b9b7ae; --note-bg: #f4f3ee; --note-fg: #1d1c19; --warn-line: #d9b98a; --warn-bg: #fbf1e2;
+    --read-line: #9fcbc3; --read-fg: #0b5c50; }
+
+  @media (min-width: 861px) { main { grid-template-columns: minmax(340px, 460px) minmax(0, 1fr); } }
+  .stack { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; min-width: 0; align-items: start; }
+  @media (min-width: 1600px) {
+    .stack { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+    .copybar, .stack > .about { grid-column: 1 / -1; }
+  }
+  .card { background: var(--panel); border: 1px solid var(--frame); border-radius: 6px; padding: 12px 14px; display: grid;
+          grid-template-columns: minmax(0, 1fr); gap: 10px; min-width: 0; }
+  .card-head { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; }
+  /* Card titles look like the section names on the left: the mark, then the name. */
+  .card-head h2 { margin: 0; color: var(--fg); font-size: 12px; font-weight: 700; letter-spacing: .08em; }
+  .card-head h2::before { content: ""; display: inline-block; width: 6px; height: 6px; margin: 0 9px 0 2px;
+    background: var(--accent); transform: rotate(45deg); vertical-align: 1px; }
+  .summary { color: var(--muted); font-size: 12px; margin: 0; }
+  .summary b { color: var(--fg); }
+  .note h2:first-child { margin-top: 0; }
+  .note .warn { color: var(--warn); }
+  .desc code { background: var(--field); border: 1px solid var(--line); border-radius: 3px; padding: 0 4px; }
+
+  /* Left: the two ways to enter, the box, and how it is read. */
+  .mode { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin-top: 8px; }
+  .mode label { display: flex; align-items: center; padding: 6px 9px; border: 1px solid var(--line); border-radius: 4px; cursor: pointer; }
+  .mode label:has(input:checked) { border-color: var(--frame); background: var(--raised); box-shadow: inset 2px 0 0 var(--accent); }
+  .mode input { flex: none; }
+  textarea#memo, textarea#table { margin-top: 8px; resize: vertical; line-height: 1.7; font-size: 12.5px; font-family: var(--mono); }
+  textarea#memo { min-height: 290px; }
+  textarea#table { min-height: 200px; white-space: pre; overflow: auto; tab-size: 12; }
+  textarea#optCommon { min-height: 80px; resize: vertical; line-height: 1.6; }
+  textarea#pasteJson { min-height: 70px; resize: vertical; margin-top: 8px; font-family: var(--mono); font-size: 12px; }
+  textarea[readonly] { opacity: .55; cursor: not-allowed; }
+  .input-btns { margin-top: 8px; align-items: center; }
+  .panel .checks { margin-top: 10px; }
+  .rules { margin: 6px 0 8px; padding-left: 1.4em; }
+  .rules li::marker { color: var(--accent); }
+  .panel details { margin-top: 12px; }
+  .panel details > summary, .card details > summary { cursor: pointer; color: var(--fg); }
+  .panel details .btns { margin-top: 8px; }
+  details summary .summary { margin-left: 8px; }
+
+  /* Column and label choices: a name and a pull-down. */
+  .cols { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .col { display: grid; gap: 2px; padding: 5px 7px; border: 1px solid var(--line); border-radius: 4px; background: var(--raised);
+         color: var(--fg); font-size: 11px; max-width: 100%; }
+  .col span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 14em; font-weight: 700; }
+  .col select, .srcs select { width: auto; max-width: 100%; min-height: 24px; padding: 2px 24px 2px 6px; font-size: 11px; }
+  .col.off { opacity: .55; }
+  .col.unknown span::before { content: "？"; color: var(--warn); }
+
+  /* Notices. */
+  .warnings { border: 1px solid var(--warn-line); border-radius: 4px; background: var(--warn-bg); padding: 8px 10px; color: var(--warn);
+              font-size: 12px; line-height: 1.8; }
+  .panel .warnings { margin-top: 10px; }
+  .edited-note { border: 1px solid var(--note-line); border-radius: 4px; background: var(--note-bg); padding: 8px 10px; color: var(--note-fg);
+                 font-size: 12px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; }
+  .panel .edited-note { margin: 10px 0 0; }
+
+  /* The copy bar: the button names the piece it copies, and the line under it says what to do next. */
+  .copybar { position: sticky; top: 0; z-index: 3; display: grid; gap: 6px; padding: 10px 12px 8px 15px; background: var(--raised);
+             border: 1px solid var(--frame); border-radius: 6px; box-shadow: inset 3px 0 0 var(--accent); min-width: 0; }
+  .copy-row { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; min-width: 0; }
+  .copybar button.primary { min-width: 15em; max-width: 100%; padding: 8px 18px; font-size: 14px;
+                            overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .copy-count { color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
+  .copy-count b { color: var(--fg); }
+  /* It must not lie on what the Tab key goes to, nor on the end of the page (it grows with the name of the piece). */
+  html { scroll-padding-top: 112px; }
+  @media (max-width: 860px) {
+    html { scroll-padding: 0 0 150px; }
+    .copybar { position: fixed; inset: auto 0 0 0; border-width: 1px 0 0; border-radius: 0; padding-bottom: calc(8px + env(safe-area-inset-bottom)); }
+    .copybar button.primary { flex: 1 1 12em; min-width: 0; }
+    .copybar .status { min-height: 0; }
+    body { padding-bottom: calc(150px + env(safe-area-inset-bottom)); }
+  }
+
+  /* The list of pieces. */
+  .table-wrap { max-height: 340px; overflow: auto; border: 1px solid var(--line); border-radius: 4px; }
+  table { width: 100%; border-collapse: collapse; font-size: 12px; }
+  th, td { padding: 5px 8px; border-bottom: 1px solid var(--line-soft); text-align: left; vertical-align: middle; }
+  th { white-space: nowrap; position: sticky; top: 0; background: var(--raised); color: var(--muted); font-weight: 400; z-index: 1; }
+  td.copy { width: 1%; white-space: nowrap; }
+  td.copy button { min-width: 8em; }
+  td.copy button.done { background: transparent; border-color: var(--line); color: var(--read-fg); }
+  td.copy button.done:hover { border-color: var(--fg); }
+  td.title { min-width: 7em; max-width: 14em; word-break: break-all; }
+  td.stat { color: var(--muted); word-break: break-all; }
+  td.num, td.from { color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; width: 1%; }
+  tbody tr { cursor: pointer; }
+  tbody tr:hover { background: var(--control); }
+  tbody tr[aria-selected=true] { background: var(--pick); }
+  tbody tr[aria-selected=true] > td:first-child { box-shadow: inset 2px 0 0 var(--accent); }
+  tbody tr:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+  .badge { display: inline-block; margin-left: 4px; padding: 0 5px; border: 1px solid var(--warn-line); border-radius: 3px; color: var(--warn);
+           font-size: 10px; vertical-align: 1px; white-space: nowrap; }
+  .empty-list { color: var(--muted); padding: 18px 14px; text-align: center; cursor: default; }
+  @media (max-width: 560px) { .col-pal, .col-from, td.num, td.from { display: none; } td.copy button { min-width: 0; } }
+
+  /* The chosen piece as a small sheet: exactly what will be pasted. */
+  .sheet { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 7px 10px; align-items: start; padding: 10px 12px;
+           border: 1px solid var(--line); border-radius: 4px; background: var(--raised); font-size: 12.5px; }
+  .sheet .k { color: var(--muted); font-size: 12px; padding-top: 1px; }
+  .sheet .v { min-width: 0; word-break: break-word; }
+  .sheet .v.lines { white-space: pre-wrap; }
+  .sheet .who { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 2px 16px; align-items: baseline; padding-bottom: 6px;
+                border-bottom: 1px solid var(--line); color: var(--muted); font-size: 12px; }
+  .sheet .who b { color: var(--fg); }
+  .sheet .who b.name { font-size: 15px; word-break: break-all; }
+  .sheet .hint { color: var(--muted); font-size: 11px; }
+  .pills { display: flex; flex-wrap: wrap; gap: 4px; }
+  .pill { border: 1px solid var(--line); border-radius: 3px; background: var(--panel); padding: 0 7px; color: var(--muted); font-size: 12px; line-height: 1.7;
+          overflow-wrap: anywhere; }
+  .pill b { color: var(--fg); font-family: var(--mono); font-weight: 700; }
+  .swatch { display: inline-block; width: 14px; height: 14px; border: 1px solid var(--frame); border-radius: 3px; vertical-align: -2px; margin-right: 6px; }
+  .palette { margin: 0; padding: 6px 8px; background: var(--field); border: 1px solid var(--line); border-radius: 4px; max-height: 170px; overflow: auto;
+             white-space: pre-wrap; word-break: break-all; font-family: var(--mono); font-size: 12px; line-height: 1.6; }
+  @media (max-width: 480px) { .sheet { grid-template-columns: minmax(0, 1fr); gap: 3px; } .sheet .v { margin-bottom: 5px; } }
+
+  /* Its lines in the text, and what was read from each. A read part can be pressed to choose what it is. */
+  .srcs { display: grid; gap: 2px; margin-top: 8px; max-height: 320px; overflow: auto; border: 1px solid var(--line); border-radius: 4px; padding: 4px; }
+  .src { display: grid; grid-template-columns: 2.6em minmax(0, 1.2fr) minmax(0, 1fr); gap: 8px; padding: 4px 6px; font-size: 12px; align-items: start; }
+  .src .ln { color: var(--muted); font-family: var(--mono); font-variant-numeric: tabular-nums; text-align: right; }
+  .src .tx { white-space: pre-wrap; word-break: break-all; font-family: var(--mono); }
+  .src .rd { display: flex; flex-wrap: wrap; gap: 3px; }
+  .chip { border: 1px solid var(--read-line); border-radius: 3px; color: var(--read-fg); background: transparent; padding: 0 5px; font-size: 11px; line-height: 1.55; }
+  button.chip:hover { background: var(--control-hover); border-color: var(--fg); }
+  .chip.miss { border-color: var(--warn-line); color: var(--warn); }
+  .chip.none { border-color: var(--line); color: var(--muted); }
+  .src.skip .tx, .src.section .tx { color: var(--muted); }
+  .src.partial, .src.unread { background: var(--warn-bg); }
+  @media (max-width: 560px) { .src { grid-template-columns: 2.2em minmax(0, 1fr); } .src .rd { grid-column: 2; } }
+
+  /* Hand edits. */
+  .editor-body { display: grid; gap: 12px; min-width: 0; margin-top: 10px; }
+  .editor-body label { display: grid; gap: 2px; color: var(--muted); font-size: 11px; min-width: 0; align-content: start; }
+  .editor-body label.check { display: block; color: var(--fg); font-size: 12px; }
+  .editor-body h3 { margin: 0; font-size: 11px; color: var(--muted); font-weight: 400; letter-spacing: .08em; }
+  .editor-body .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .editor-body .two-col { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .editor-body textarea { min-height: 110px; resize: vertical; line-height: 1.6; }
+  .ed-block { display: grid; gap: 6px; align-content: start; min-width: 0; }
+  .ed-block > button { justify-self: start; }
+  .kv { display: grid; gap: 4px; align-items: center; }
+  .kv.three { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 1fr) auto auto; }
+  .kv.two { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto auto; }
+  .flags { display: grid; gap: 4px; }
+  @media (max-width: 640px) { .editor-body .grid, .editor-body .two-col { grid-template-columns: minmax(0, 1fr); } }
+  details.json textarea { margin-top: 8px; height: 90px; resize: vertical; font-family: var(--mono); font-size: 11.5px; opacity: 1; cursor: text; word-break: break-all; }
