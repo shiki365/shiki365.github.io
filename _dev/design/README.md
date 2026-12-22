@@ -176,7 +176,7 @@ node _dev\design\apply.js ..\cover-print-maker --version v1.1
 | 同人誌の印刷所さがし | ページ全体のタブ、結果のカード、一覧、印刷所のページ | `same-finder.js`（71 の状態。22 社すべての個別ページも） | `main` が 2 つある（一覧と、印刷所のページ）。文字は `textContent` で比べる（`innerText` は見た目で変わる） |
 | シーンメーカー | 置き場、落とす枠、シーン一覧と盤面の見本（ココフォリアの色のまま）、手直し欄、書き出しの 2 択 | 比べるスクリプトは無い。JS は変えていないので、手元の `media/ui-test.js` で 3 言語の操作と ZIP を確かめた | Playwright の無い PC では、`page.js` の `audit()` を組み込みブラウザで iframe に流して測った（明るさ 4 通り × 1280 / 375 × 3 言語、すべて 0）。カード画像は手元の `media/make-ogp.js`（Edge）で作った |
 | キャラクター一括メーカー（公開済み v1.4。手元は `kokofolia-characters`） | 右側のカード、画像の置き場、ココフォリアの盤面の見本、読み取りの表示、ラベルの一覧、一覧と手直し | Node の `_dev/test.js` と `_dev/test-samples.js`（JS は変えていないので ZIP は同じ） | フォルダ名がリポジトリ名と違うので `apply.js ..\kokofolia-characters --extra _dev\design\tool-only\character-batch-maker.css` |
-| NPC駒メーカー（未公開 v1.0。2026-12-22） | コピーの帯、駒の一覧、駒の中身、読み取りの表示、手直し | Node の `_dev/test.js` と `_dev/test-samples.js`、画面は Playwright の `_dev/test-page.js` | コピーの帯が画面に貼りつく（広い画面は上、狭い画面は下）ので、`html` の `scroll-padding` と `body` の下の余白で、Tab キーの移り先が隠れないようにしてある |
+| NPC駒メーカー（公開済み v1.0。2026-12-23） | コピーの帯、駒の一覧、駒の中身、読み取りの表示、手直し | Node の `_dev/test.js` と `_dev/test-samples.js`、画面は Playwright の `_dev/test-page.js` | コピーの帯が画面に貼りつく（広い画面は上、狭い画面は下）ので、`html` の `scroll-padding` と `body` の下の余白で、Tab キーの移り先が隠れないようにしてある |
 
 ### 残っていること
 
