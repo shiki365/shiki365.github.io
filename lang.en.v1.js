@@ -28,6 +28,20 @@ I18n.add("en", {
   "ソースコード（GitHub）": "Source code (GitHub)",
   "BOOTH で見る": "See it on BOOTH",
 
+  "2段組PDFリーダー": "Two-Column PDF Reader",
+  "2段組の PDF から、隣の段を混ぜずに文章をコピーしたい":
+    "Copying text from a two-column PDF without mixing in the next column",
+  "2段組のシナリオやルールブックの PDF を、元の見た目のまま表示します。段を見分けるので、段落をクリック（タップ）するとその文章だけをコピーでき、文字をなぞって好きな所だけ選ぶこともできます。ページと文章を並べて見ることも、全文をまとめてコピーすることもできます。":
+    "Shows two-column scenario and rulebook PDFs just as they look. It tells the columns apart, so clicking (tapping) a paragraph copies only that text, and you can drag over the words to select just the part you want. You can also see the page and its text side by side, or copy the whole text at once.",
+  "できること":
+    "What it does",
+  "文章のコピー（PDF の書き出しはしません）":
+    "Copies text (it does not export a PDF)",
+  "使えるもの":
+    "Works with",
+  "文字を選べる横書きの PDF（コピーが禁止されている PDF は開けません）":
+    "Horizontal PDFs with selectable text (PDFs that forbid copying cannot be opened)",
+
   "NPC駒メーカー": "NPC Piece Maker",
   "シナリオの NPC を、ココフォリアの駒にしたい": "Turning a scenario's NPCs into CCFOLIA pieces",
   "シナリオの NPC のデータを貼るか、数行のメモで打つと、ステータスやチャットパレットの入った駒になります。技能値の書き方がシナリオごとに違っても、PDF からのコピーで崩れていても読み取ります。何体かをまとめて読み取ることも、「×3」で同じ敵を増やすこともできます。あとは、できた駒を 1 体ずつコピーして、盤面に貼り付けるだけです。":
@@ -81,11 +95,11 @@ I18n.add("en", {
     "The browser tools all work in much the same way. For Zaishitsutou, see the README in the download.",
   "インストールも会員登録もいりません。": "No install and no sign-up.",
   "ひな形を選んで、色や形を変える": "Pick a template and change colors and shapes",
-  "変えた結果は、その場でプレビューに出ます。（NPC駒メーカーは、NPC のデータを貼ります）":
-    "Every change shows in the preview at once. (In the NPC Piece Maker, you paste the NPC data.)",
+  "変えた結果は、その場でプレビューに出ます。（2段組PDFリーダーは、PDF を開きます。NPC駒メーカーは、NPC のデータを貼ります）":
+    "Every change shows in the preview at once. (In the Two-Column PDF Reader, you open a PDF. In the NPC Piece Maker, you paste the NPC data.)",
   "保存して、ココフォリアや OBS に入れる": "Save it and put it into CCFOLIA or OBS",
-  "設定のしかたは、各ツールの画面の下に書いてあります。（NPC駒メーカーは、駒をコピーして、ココフォリアの盤面に貼り付けます）":
-    "Each tool explains the setup at the bottom of its page. (With the NPC Piece Maker, you copy a piece and paste it on CCFOLIA's board.)",
+  "設定のしかたは、各ツールの画面の下に書いてあります。（2段組PDFリーダーは、段落を押してコピーします。NPC駒メーカーは、駒をコピーして、ココフォリアの盤面に貼り付けます）":
+    "Each tool explains the setup at the bottom of its page. (In the Two-Column PDF Reader, you click or tap a paragraph to copy it. With the NPC Piece Maker, you copy a piece and paste it on CCFOLIA's board.)",
 
   "質問を押すと答えが開きます。": "Click a question to see the answer.",
   "お金はかかりますか？": "Does it cost anything?",
@@ -113,8 +127,8 @@ I18n.add("en", {
 
   "どれも匿名で送れます。Google アカウントもいりません。": "Everything is anonymous, and no Google account is needed. The forms are in Japanese, but you are welcome to write in English.",
   "ブラウザのツールの不具合": "Browser tool bugs",
-  "NPC駒メーカー・メッセージボックスメーカー・ステータスバーメーカー・チャットウィンドウメーカー・前景フレームメーカー・場面転換素材メーカーで、うまく動かないところを見つけたときに。":
-    "When something does not work in the NPC Piece Maker, Message Box Maker, Status Bar Maker, Chat Window Maker, Foreground Frame Maker or Scene Transition Maker. Translation errors too.",
+  "2段組PDFリーダー・NPC駒メーカー・メッセージボックスメーカー・ステータスバーメーカー・チャットウィンドウメーカー・前景フレームメーカー・場面転換素材メーカーで、うまく動かないところを見つけたときに。":
+    "When something does not work in the Two-Column PDF Reader, NPC Piece Maker, Message Box Maker, Status Bar Maker, Chat Window Maker, Foreground Frame Maker or Scene Transition Maker. Translation errors too.",
   "報告フォームを開く": "Open the report form",
   "在室灯の不具合・動作報告": "Zaishitsutou bugs and reports",
   "うまく動いた報告も大歓迎です。どの環境で動いたかが分かるだけで、とても助かります。": "\"It works\" reports are very welcome too. Just knowing which setup it ran on helps a lot.",
@@ -144,7 +158,7 @@ I18n.add("en", {
   "同人誌づくり": "Making doujinshi",
   "ブラウザのツールは": "Browser tools:",
   "セッションの準備をする": "Get ready for a session",
-  "シナリオの NPC を、ココフォリアの盤面に置ける駒にします。": "Turn a scenario's NPCs into pieces for CCFOLIA's board.",
+  "シナリオの PDF から文章をコピーしたり、NPC をココフォリアの盤面に置ける駒にしたりします。": "Copy text out of scenario PDFs, and turn NPCs into pieces for CCFOLIA's board.",
   "盤面の素材を作る": "Materials for the board",
   "配信画面に映す": "Show it on stream",
   "盤面に重ねる枠や、場面を切り替える動く画像を作ります。": "Frames to lay over the board, and animated images for scene changes.",

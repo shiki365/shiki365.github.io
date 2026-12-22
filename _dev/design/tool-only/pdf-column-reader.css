@@ -1,0 +1,62 @@
+  /* ---- This tool only (2段組PDFリーダー): the drop area, the reading area (pages cut into columns, or the text). */
+  .drop { margin-top: 10px; border: 1px dashed var(--frame); border-radius: 4px; padding: 18px 12px; text-align: center;
+          color: var(--muted); font-size: 12px; line-height: 1.7; cursor: pointer; }
+  .drop b { color: var(--fg); }
+  .drop span { font-size: 11px; }
+  .drop:hover, .drop.over { border-color: var(--accent); border-style: solid; color: var(--fg); background: var(--raised); }
+  .drop:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .rules { margin: 8px 0 0; padding-left: 1.3em; }
+  .rules li { margin: 2px 0; }
+  .rules b { color: var(--fg); }
+
+  /* The reading area scrolls by itself, so the settings stay in reach. */
+  .reader { height: calc(100vh - 150px); min-height: 360px; overflow-y: auto; border: 1px solid var(--frame); border-radius: 6px;
+            background: var(--field); padding: 14px; }
+  @media (max-width: 860px) { .reader { height: 78vh; padding: 8px; } }
+  .reader:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .reader-empty { color: var(--muted); font-size: 12.5px; margin: 40px 0; text-align: center; }
+  .pv-page { margin: 0 auto 22px; }
+  .pv-head { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 6px; color: var(--muted); font-size: 12px; }
+  .pv-head b { color: var(--fg); font-family: var(--mono); }
+  .pv-head select { width: auto; }
+  /* The page itself keeps the PDF's own colors in both themes. */
+  .pv-sheet { position: relative; container-type: inline-size; width: 100%; background: #fff; box-shadow: 0 0 0 1px var(--line); }
+  .pv-sheet img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none; user-select: none; -webkit-user-select: none; }
+  /* What was read, drawn faintly over the page: the bands left out, the gutter, the reading order. */
+  .pv-cut, .pv-gutter, .pv-order { position: absolute; pointer-events: none; user-select: none; -webkit-user-select: none; }
+  .pv-cut { background: repeating-linear-gradient(135deg, rgb(0 0 0 / .10) 0 6px, rgb(0 0 0 / .03) 6px 12px); }
+  .pv-gutter { border-left: 1.5px dashed color-mix(in srgb, var(--accent) 60%, transparent); }
+  .pv-order { min-width: 18px; min-height: 18px; margin: 3px 0 0 3px; border-radius: 9px; background: var(--accent); color: #fff;
+              font: 700 11px/18px var(--mono); text-align: center; opacity: .85; }
+  /* A see-through area over each paragraph: click (tap) to copy it. */
+  .pv-hit { position: absolute; border-radius: 3px; cursor: copy; -webkit-tap-highlight-color: transparent; }
+  .pv-hit:hover { background: color-mix(in srgb, var(--accent) 10%, transparent); box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 55%, transparent); }
+  .pv-hit.copied { background: color-mix(in srgb, var(--accent) 22%, transparent); box-shadow: 0 0 0 2px var(--accent); }
+  /* The page's text, see-through, over the drawn letters: what the mouse selects. */
+  .pv-run { position: absolute; transform-origin: 0 0; white-space: pre; color: transparent; font-family: sans-serif; font-weight: 400;
+    line-height: 1.2; letter-spacing: 0; overflow: clip; cursor: text; user-select: text; -webkit-user-select: text; }
+  .pv-run::selection { color: transparent; background: color-mix(in srgb, var(--accent) 38%, transparent); }
+  .pv-head, .pv-head * { user-select: none; -webkit-user-select: none; }
+  /* Side by side: each page and its text share a row; the page stays in sight while a longer text scrolls by. */
+  .reader { container: reader / inline-size; }
+  .pv-text { display: none; }
+  .side .pv-text { display: block; min-width: 0; margin-top: 10px; font-size: var(--text-size); line-height: 1.8; color: var(--fg); overflow-wrap: anywhere; }
+  .pt-para { margin: 0; padding: 1px 6px; border-radius: 3px; white-space: pre-wrap; }
+  .pt-para.gap:not(:first-child) { margin-top: 1em; }
+  .pv-text .empty { color: var(--muted); font-size: 12px; }
+  .linked { background: color-mix(in srgb, var(--accent) 10%, transparent); box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 55%, transparent); }
+  .pt-para.copied { background: color-mix(in srgb, var(--accent) 22%, transparent); box-shadow: 0 0 0 2px var(--accent); }
+  [data-from=text] .pv-run, [data-from=page] .pv-text { user-select: none; -webkit-user-select: none; }
+  @container reader (min-width: 600px) {
+    .side .pv-page { display: grid; grid-template-columns: var(--side-cols); column-gap: 14px; align-items: start; }
+    .side .pv-head { grid-column: 1 / -1; }
+    .side .pv-sheet { position: sticky; top: 0; }
+    .side .pv-text { margin-top: 0; }
+  }
+  .toast { position: fixed; z-index: 20; left: 50%; bottom: 18px; transform: translateX(-50%); width: max-content; max-width: calc(100vw - 32px); margin: 0;
+           padding: 6px 12px; border-radius: 6px; background: var(--panel); color: var(--fg); border: 1px solid var(--accent);
+           box-shadow: 0 4px 16px rgb(0 0 0 / .25); font-size: 12.5px; pointer-events: none; }
+  .toast.error { border-color: var(--error); color: var(--error); }
+  .text-view { font-size: var(--text-size); white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.9; color: var(--fg); max-width: 46em; margin: 0 auto;
+               user-select: text; }
+  .text-view .empty { color: var(--muted); }

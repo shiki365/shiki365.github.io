@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <script src="i18n.v1.js"></script>
-<script src="lang.en.v1.js?v=6"></script>
-<script src="lang.ko.v1.js?v=6"></script>
+<script src="lang.en.v1.js?v=7"></script>
+<script src="lang.ko.v1.js?v=7"></script>
 <script src="theme.v1.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>shiki365 のツール置き場 | TRPG・マダミスのオンセ・配信で使える無料ツール</title>
-<meta name="description" content="TRPG やマダミスのオンラインセッション・配信で使う無料ツールの一覧です。シナリオの NPC の駒づくり、場面転換のアニメーション、ココフォリアの前景に使う枠、OBS に映すステータスバー、Discord 連動のルームプレートなど。">
+<meta name="description" content="TRPG やマダミスのオンラインセッション・配信で使う無料ツールの一覧です。2段組の PDF からの文章のコピー、シナリオの NPC の駒づくり、場面転換のアニメーション、ココフォリアの前景に使う枠、OBS に映すステータスバー、Discord 連動のルームプレートなど。">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="shiki365 のツール置き場">
 <meta property="og:title" content="shiki365 のツール置き場">
@@ -224,14 +224,33 @@
       <li><a href="#faq">よくある質問</a></li>
       <li><a href="#contact">不具合の報告・感想</a></li>
     </ul>
-    <p class="en-note" lang="en" data-lang-only="ja">Free tools for CCFOLIA and online TRPG / murder-mystery streaming: a maker that turns a scenario's NPC data into CCFOLIA pieces, makers for foreground frames and scene-transition animations, and OBS status bars, chat windows and message boxes, plus a small app you download to link OBS with Discord. The browser tools need no sign-up and no install, and nothing you make is uploaded. Tools for making doujinshi (printed self-published books) are on the second tab. This page and all the browser tools are also in English and Korean (see the language links at the top).</p>
+    <p class="en-note" lang="en" data-lang-only="ja">Free tools for CCFOLIA and online TRPG / murder-mystery streaming: a reader that copies text from two-column PDFs without mixing the columns, a maker that turns a scenario's NPC data into CCFOLIA pieces, makers for foreground frames and scene-transition animations, and OBS status bars, chat windows and message boxes, plus a small app you download to link OBS with Discord. The browser tools need no sign-up and no install, and nothing you make is uploaded. Tools for making doujinshi (printed self-published books) are on the second tab. This page and all the browser tools are also in English and Korean (see the language links at the top).</p>
   </div>
 
   <section id="prep" aria-labelledby="prep-title">
     <h2 id="prep-title">セッションの準備をする</h2>
-    <p class="section-note">シナリオの NPC を、ココフォリアの盤面に置ける駒にします。</p>
+    <p class="section-note">シナリオの PDF から文章をコピーしたり、NPC をココフォリアの盤面に置ける駒にしたりします。</p>
 
     <ul class="tools">
+      <li class="tool">
+        <a class="thumb" href="https://shiki365.github.io/pdf-column-reader/" tabindex="-1" aria-hidden="true">
+          <img src="thumbs/pdf-column-reader.webp" alt="" width="640" height="336" decoding="async">
+        </a>
+        <div class="tool-body">
+          <h3><a href="https://shiki365.github.io/pdf-column-reader/">2段組PDFリーダー</a></h3>
+          <p class="when"><span>こんなときに</span>2段組の PDF から、隣の段を混ぜずに文章をコピーしたい</p>
+          <p class="desc">2段組のシナリオやルールブックの PDF を、元の見た目のまま表示します。段を見分けるので、段落をクリック（タップ）するとその文章だけをコピーでき、文字をなぞって好きな所だけ選ぶこともできます。ページと文章を並べて見ることも、全文をまとめてコピーすることもできます。</p>
+          <dl class="spec">
+            <dt>できること</dt><dd>文章のコピー（PDF の書き出しはしません）</dd>
+            <dt>使えるもの</dt><dd>文字を選べる横書きの PDF（コピーが禁止されている PDF は開けません）</dd>
+          </dl>
+          <div class="actions">
+            <a class="btn" href="https://shiki365.github.io/pdf-column-reader/">ツールを開く</a>
+            <a class="sub" href="https://github.com/shiki365/pdf-column-reader">ソースコード（GitHub）</a>
+          </div>
+        </div>
+      </li>
+
       <li class="tool">
         <a class="thumb" href="https://shiki365.github.io/npc-piece-maker/" tabindex="-1" aria-hidden="true">
           <img src="thumbs/npc-piece-maker.webp" alt="" width="640" height="336" decoding="async">
@@ -387,8 +406,8 @@
     <p class="section-note">ブラウザで使うツールは、どれもだいたい同じ手順です。在室灯の使い方は、配布ファイルに入っている説明書（README）を見てください。</p>
     <ol class="steps">
       <li><b>ツールを開く</b><span>インストールも会員登録もいりません。</span></li>
-      <li><b>ひな形を選んで、色や形を変える</b><span>変えた結果は、その場でプレビューに出ます。（NPC駒メーカーは、NPC のデータを貼ります）</span></li>
-      <li><b>保存して、ココフォリアや OBS に入れる</b><span>設定のしかたは、各ツールの画面の下に書いてあります。（NPC駒メーカーは、駒をコピーして、ココフォリアの盤面に貼り付けます）</span></li>
+      <li><b>ひな形を選んで、色や形を変える</b><span>変えた結果は、その場でプレビューに出ます。（2段組PDFリーダーは、PDF を開きます。NPC駒メーカーは、NPC のデータを貼ります）</span></li>
+      <li><b>保存して、ココフォリアや OBS に入れる</b><span>設定のしかたは、各ツールの画面の下に書いてあります。（2段組PDFリーダーは、段落を押してコピーします。NPC駒メーカーは、駒をコピーして、ココフォリアの盤面に貼り付けます）</span></li>
     </ol>
   </section>
 
@@ -440,7 +459,7 @@
     <ul class="contact">
       <li>
         <h3>ブラウザのツールの不具合</h3>
-        <p>NPC駒メーカー・メッセージボックスメーカー・ステータスバーメーカー・チャットウィンドウメーカー・前景フレームメーカー・場面転換素材メーカーで、うまく動かないところを見つけたときに。</p>
+        <p>2段組PDFリーダー・NPC駒メーカー・メッセージボックスメーカー・ステータスバーメーカー・チャットウィンドウメーカー・前景フレームメーカー・場面転換素材メーカーで、うまく動かないところを見つけたときに。</p>
         <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSdXyHj5EYg-6JEV71orw61fyTTml3Cy9D-BP_EuuMHX6oUNcQ/viewform">報告フォームを開く</a>
       </li>
       <li>
