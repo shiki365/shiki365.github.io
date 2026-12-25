@@ -152,10 +152,11 @@ I18n.add("en", {
   // ---- i18n.v1.js
   "訳の誤りを知らせる": "Report a translation error",
 
-  // ---- genre tabs (TRPG・マダミス / 同人誌づくり) and the TRPG page's sections
+  // ---- genre tabs (TRPG・マダミス / 同人誌づくり / お絵かき) and the TRPG page's sections
   "ジャンル": "Genre",
   "TRPG・マダミス": "TRPG & murder mystery",
   "同人誌づくり": "Making doujinshi",
+  "お絵かき": "Drawing",
   "ブラウザのツールは": "Browser tools:",
   "セッションの準備をする": "Get ready for a session",
   "シナリオの PDF から文章をコピーしたり、NPC をココフォリアの盤面に置ける駒にしたりします。": "Copy text out of scenario PDFs, and turn NPCs into pieces for CCFOLIA's board.",

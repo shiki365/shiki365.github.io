@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="ja" data-langs="ja en ko">
+<head>
+<meta charset="utf-8">
+<script src="../i18n.v1.js"></script>
+<script src="lang.en.v1.js?v=1"></script>
+<script src="lang.ko.v1.js?v=1"></script>
+<script src="../theme.v1.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>お絵かきのツール | shiki365 のツール置き場</title>
+<meta name="description" content="絵を描くときに使うツールの一覧です。iPad と Apple Pencil を Windows の液タブのように使う「うつしえ」（無料ベータ版）は、PC の画面を iPad に映して、その上に筆圧と傾きつきで描けます。">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="shiki365 のツール置き場">
+<meta property="og:title" content="お絵かきのツール | shiki365 のツール置き場">
+<meta property="og:description" content="iPad と Apple Pencil を、Windows の液タブのように使うツール「うつしえ」（無料ベータ版）を置いています。">
+<meta property="og:url" content="https://shiki365.github.io/oekaki/">
+<meta property="og:image" content="https://shiki365.github.io/oekaki/ogp.png?v=1">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="shiki365 のツール置き場（お絵かき） － PC の画面が iPad に映り、ペンの位置と筆圧・傾きが PC に届く「うつしえ」の図">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<style>
+  /* The hub pages (source: _dev/design/hub.css; the same <style> in index.html, doujin/index.html and oekaki/index.html).
+     "Verdigris", same look as the tools: ink-navy surfaces and paper-white text (dark), a character sheet on paper (light), one verdigris signal color.
+     One page per genre (TRPG at /, doujinshi at /doujin/, drawing at /oekaki/), switched by the tabs under the title.
+     The tools are cards with the picture on the left, two to a row. Colors are variables on :root. */
+  :root {
+    color-scheme: dark;
+    --bg: #10141a; --panel: #171c24; --raised: #1e242e; --line: #2c3440; --line-soft: #222a35;
+    --frame: #6b7686;
+    --fg: #e9e6df; --soft: #cfcdc6; --muted: #9ba4ae; --accent: #5ccfc0; --link: #7fdccf;
+    --button: #5ccfc0; --button-fg: #06211d; --button-hover: #7adbce;
+    --label-line: #6e5524; --label-fg: #f0c879; --thumb-bg: #0c0f14;
+    --mono: Consolas, "BIZ UDGothic", ui-monospace, monospace;
+  }
+  /* Light: follows the OS, unless a choice made with the switch (theme.v1.js) sets data-theme. */
+  @media (prefers-color-scheme: light) { :root:not([data-theme=dark]) {
+    color-scheme: light;
+    --bg: #f3f0e9; --panel: #fcfbf7; --raised: #efece4; --line: #d6d1c5; --line-soft: #e7e3d9;
+    --frame: #8b8778;
+    --fg: #1b1f24; --soft: #33373d; --muted: #585e66; --accent: #0e6a5c; --link: #0b5c50;
+    --button: #0e6a5c; --button-fg: #ffffff; --button-hover: #0a5448;
+    --label-line: #b08a3a; --label-fg: #6a4a00; --thumb-bg: #e7e3d9;
+  } }
+  :root[data-theme=light] {
+    color-scheme: light;
+    --bg: #f3f0e9; --panel: #fcfbf7; --raised: #efece4; --line: #d6d1c5; --line-soft: #e7e3d9;
+    --frame: #8b8778;
+    --fg: #1b1f24; --soft: #33373d; --muted: #585e66; --accent: #0e6a5c; --link: #0b5c50;
+    --button: #0e6a5c; --button-fg: #ffffff; --button-hover: #0a5448;
+    --label-line: #b08a3a; --label-fg: #6a4a00; --thumb-bg: #e7e3d9;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.75;
+         font-family: "Yu Gothic UI", "Meiryo", system-ui, sans-serif; font-size: 14px; }
+  a { color: var(--link); text-underline-offset: 3px; }
+  a:focus-visible, summary:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .wrap { max-width: 1160px; margin: 0 auto; padding-inline: 20px; }
+
+  /* ---- Header */
+  header { border-bottom: 1px solid var(--line); padding-block: 16px 24px; }
+  header.has-genres { padding-bottom: 0; }
+  .prefs { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 18px; margin: 0 0 22px; }
+  .lang-switch, .theme-switch { margin: 0; color: var(--muted); font-size: 12px; }
+  .lang-switch a[aria-current] { color: var(--fg); font-weight: 700; text-decoration: none; }
+  .theme-switch::before { content: "◐ " / ""; }
+  .theme-switch button { background: none; border: 0; padding: 0; font: inherit; color: var(--link);
+                         text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+  .theme-switch button:hover { color: var(--fg); }
+  .theme-switch button[aria-pressed=true] { color: var(--fg); font-weight: 700; text-decoration: none; }
+  h1 { margin: 0; font-size: 26px; line-height: 1.4; letter-spacing: .02em; }
+  /* The mark: a small die seen from a corner. */
+  h1::before { content: ""; display: inline-block; width: 12px; height: 12px; margin: 0 14px 0 4px;
+               background: var(--accent); transform: rotate(45deg); vertical-align: 3px; }
+  /* The page's own introduction opens <main>, under the genre tabs. */
+  .intro { padding-top: 24px; }
+  .lead { margin: 0; color: var(--soft); max-width: 52em; }
+  .en-note { margin: 14px 0 0; color: var(--muted); font-size: 12.5px; line-height: 1.7; max-width: 64em; }
+  .jump { display: flex; flex-wrap: wrap; gap: 6px; margin: 16px 0 0; padding: 0; list-style: none; font-size: 13px; }
+  .jump a { display: block; padding: 3px 12px; border: 1px solid var(--frame); border-radius: 4px; background: var(--panel);
+            color: var(--fg); text-decoration: none; }
+  .jump a::after { content: " ↓"; color: var(--accent); }
+  .jump a:hover { border-color: var(--fg); }
+  .social { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 12px 0 0; padding: 0; list-style: none; }
+  .social a { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); font-size: 13px; text-decoration: none; }
+  .social a:hover { color: var(--fg); text-decoration: underline; }
+  .social svg { width: 12px; height: 12px; fill: currentColor; flex: none; }
+  /* Genre tabs: plain links to the hub's pages, standing on the header's bottom rule. The current page's tab opens into
+     the page. The marks: a die seen from a corner (TRPG, as in the title), a bookmark ribbon (doujinshi) and a pencil (drawing). */
+  .genres { display: flex; gap: 4px; margin: 20px 0 0; }
+  .genres a { display: inline-flex; align-items: center; gap: 10px; margin-bottom: -1px; padding: 9px 18px 10px;
+              border: 1px solid transparent; border-bottom: 0; border-radius: 6px 6px 0 0;
+              color: var(--muted); font-size: 15px; font-weight: 700; line-height: 1.5; text-decoration: none; }
+  .genres a:hover { color: var(--fg); }
+  .genres a[aria-current=page] { border-color: var(--line); background: var(--bg); color: var(--fg); box-shadow: inset 0 3px 0 var(--accent); }
+  .gmark { flex: none; width: 10px; height: 10px; background: currentColor; }
+  .gmark.die { transform: rotate(45deg); }
+  .gmark.book { height: 14px; clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 74%, 0 100%); }
+  .gmark.pencil { width: 6px; height: 17px; margin-inline: 3px; transform: rotate(45deg);
+                  clip-path: polygon(0 0, 100% 0, 100% 16%, 0 16%, 0 25%, 100% 25%, 100% 68%, 50% 100%, 0 68%); }
+  .genres a[aria-current=page] .gmark { background: var(--accent); }
+
+  /* ---- Sections: the heading sits on a rule, like a section of a character sheet. */
+  main section { padding-block: 36px 0; }
+  h2 { display: flex; align-items: center; gap: 12px; margin: 0; font-size: 17px; line-height: 1.5; letter-spacing: .04em; }
+  h2::before { content: ""; flex: none; width: 8px; height: 8px; margin-left: 3px; background: var(--accent); transform: rotate(45deg); }
+  h2::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+  .section-note { margin: 6px 0 14px; color: var(--muted); font-size: 13px; }
+  h2 + .tools, h2 + .contact { margin-top: 14px; }
+  .badges { display: flex; flex-wrap: wrap; gap: 2px 18px; margin: 10px 0 0; padding: 0; list-style: none; font-size: 12.5px; color: var(--soft); }
+  .badges li::before { content: "✓ "; color: var(--accent); font-weight: 700; }
+  .badges .badges-pre { color: var(--muted); }
+  .badges .badges-pre::before { content: none; }
+
+  /* ---- Tools: picture on the left, two cards to a row. */
+  .tools { display: grid; gap: 14px; margin: 0; padding: 0; list-style: none;
+           grid-template-columns: repeat(auto-fill, minmax(min(100%, 500px), 1fr)); }
+  .tool { display: grid; grid-template-columns: 184px minmax(0, 1fr); gap: 14px; padding: 14px;
+          background: var(--panel); border: 1px solid var(--frame); border-radius: 6px; }
+  .tool:hover { border-color: var(--fg); }
+  /* A page with a single tool: its card takes the whole row, with a larger picture. */
+  .tools.solo { grid-template-columns: minmax(0, 1fr); }
+  @media (min-width: 861px) { .tools.solo .tool { grid-template-columns: 360px minmax(0, 1fr); gap: 20px; } }
+  .thumb { display: block; aspect-ratio: 1200 / 630; align-self: start; overflow: hidden; background: var(--thumb-bg);
+           border: 1px solid var(--line); border-radius: 4px; }
+  .thumb img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .tool-body { display: flex; flex-direction: column; gap: 7px; min-width: 0; }
+  h3 { margin: 0; font-size: 16px; line-height: 1.45; }
+  h3 a { color: var(--fg); text-decoration: none; }
+  h3 a:hover { color: var(--link); text-decoration: underline; }
+  .label { display: inline-block; margin-left: 8px; padding: 0 6px; border: 1px solid var(--label-line); border-radius: 3px;
+           color: var(--label-fg); font-size: 11px; font-weight: 400; vertical-align: 2px; line-height: 1.6; }
+  .when { margin: 0; color: var(--fg); font-size: 13px; font-weight: 700; line-height: 1.6; }
+  .when span { display: block; color: var(--accent); font-size: 11px; font-weight: 700; letter-spacing: .08em; }
+  .desc { margin: 0; font-size: 13px; line-height: 1.7; color: var(--soft); }
+  .spec { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 1px 12px; margin: 2px 0 0; padding-top: 7px;
+          border-top: 1px solid var(--line); font-size: 12px; line-height: 1.6; }
+  .spec dt { color: var(--muted); }
+  .spec dd { margin: 0; }
+  .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; margin-top: auto; padding-top: 6px; }
+  .btn { display: inline-block; padding: 5px 16px; border-radius: 4px; background: var(--button); color: var(--button-fg);
+         font-weight: 700; font-size: 13px; text-decoration: none; }
+  .btn:hover { background: var(--button-hover); }
+  .btn::after { content: " →"; }
+  .sub { color: var(--muted); font-size: 12px; }
+  .sub:hover { color: var(--fg); }
+
+  /* ---- Steps, questions, contact */
+  .steps { display: grid; gap: 14px; margin: 0; padding: 0; list-style: none; counter-reset: step;
+           grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); }
+  .steps li { counter-increment: step; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0 14px; align-content: start; padding: 12px 14px 14px;
+              background: var(--panel); border: 1px solid var(--frame); border-radius: 6px; }
+  .steps li::before { content: counter(step); grid-row: 1 / span 2; align-self: start; color: var(--accent);
+                      font-family: var(--mono); font-size: 30px; font-weight: 700; line-height: 1.1; }
+  .steps b { display: block; line-height: 1.6; }
+  .steps span { color: var(--muted); font-size: 13px; }
+
+  .faq { display: grid; background: var(--panel); border: 1px solid var(--frame); border-radius: 6px; }
+  .faq details + details { border-top: 1px solid var(--line); }
+  .faq summary { cursor: pointer; padding: 9px 14px; font-weight: 700; list-style: none; }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::before { content: "+"; display: inline-block; width: 1.3em; color: var(--accent); font-family: var(--mono); }
+  .faq details[open] summary::before { content: "−"; }
+  .faq summary:hover { color: var(--link); }
+  .faq details p { margin: 0; padding: 0 14px 10px calc(14px + 1.3em); color: var(--soft); font-size: 13px; }
+
+  .contact { display: grid; gap: 14px; margin: 0; padding: 0; list-style: none;
+             grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); }
+  .contact li { display: flex; flex-direction: column; gap: 6px; padding: 12px 14px 14px;
+                background: var(--panel); border: 1px solid var(--frame); border-radius: 6px; }
+  .contact h3 { font-size: 15px; }
+  .contact p { margin: 0; color: var(--muted); font-size: 13px; }
+  .contact .btn { align-self: flex-start; margin-top: auto; }
+  .contact-foot { margin: 10px 0 0; color: var(--muted); font-size: 12.5px; }
+
+  footer { margin-top: 48px; border-top: 1px solid var(--line); padding-block: 16px 36px; color: var(--muted); font-size: 12.5px; }
+  footer p { margin: 0; }
+
+  @media (max-width: 560px) {
+    .wrap { padding-inline: 14px; }
+    h1 { font-size: 22px; }
+    .genres { gap: 2px; }
+    .genres a { flex: 1 1 auto; justify-content: center; gap: 6px; padding: 9px 8px 10px; font-size: 13px; }
+    .tool { grid-template-columns: minmax(0, 1fr); gap: 10px; padding: 12px; }
+  }
+  /* The three Japanese tabs keep to one line each down to 320px: narrower phones do without the marks. (The longer
+     English and Korean names break inside their tabs; the tabs always stay in one row, on the header's rule.) */
+  @media (max-width: 374px) { .genres a { padding-inline: 6px; } .genres .gmark { display: none; } }
+  @media (prefers-reduced-motion: no-preference) {
+    .tool, .btn, .jump a, .genres a { transition: border-color .12s, background-color .12s; }
+  }
+</style>
+</head>
+<body>
+
+<header class="has-genres">
+  <div class="wrap">
+    <div class="prefs">
+      <p class="lang-switch" data-lang-switch></p>
+      <p class="theme-switch" data-theme-switch></p>
+    </div>
+    <h1>shiki365 のツール置き場</h1>
+    <ul class="social" aria-label="X（旧 Twitter）">
+      <li><a href="https://x.com/intent/tweet?text=%E3%81%8A%E7%B5%B5%E3%81%8B%E3%81%8D%E3%81%AE%E3%83%84%E3%83%BC%E3%83%AB%EF%BD%9Cshiki365%20%E3%81%AE%E3%83%84%E3%83%BC%E3%83%AB%E7%BD%AE%E3%81%8D%E5%A0%B4&amp;url=https%3A%2F%2Fshiki365.github.io%2Foekaki%2F&amp;hashtags=%E3%81%8A%E7%B5%B5%E3%81%8B%E3%81%8D&amp;via=shiki36512" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>このページを X で共有</a></li>
+      <li><a href="https://x.com/intent/follow?screen_name=shiki36512" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>@shiki36512 をフォロー</a></li>
+    </ul>
+    <nav class="genres" aria-label="ジャンル">
+      <a href="../"><span class="gmark die" aria-hidden="true"></span>TRPG・マダミス</a>
+      <a href="../doujin/"><span class="gmark book" aria-hidden="true"></span>同人誌づくり</a>
+      <a href="./" aria-current="page"><span class="gmark pencil" aria-hidden="true"></span>お絵かき</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="intro">
+    <p class="lead">絵を描くときに使うツールを置いています。いまあるのは、iPad を Windows の液タブのように使う「うつしえ」です。</p>
+    <ul class="badges" aria-label="うつしえの特徴">
+      <li class="badges-pre" aria-hidden="true">うつしえは</li>
+      <li>ベータ版は無料</li>
+      <li>iPad にアプリは不要</li>
+      <li>PC は zip を展開するだけ</li>
+      <li>インターネットへは何も送りません</li>
+    </ul>
+    <ul class="jump" aria-label="このページの中の案内">
+      <li><a href="#gear">描く道具をそろえる</a></li>
+      <li><a href="#steps">使い始めるまで</a></li>
+      <li><a href="#faq">よくある質問</a></li>
+      <li><a href="#contact">不具合の報告・感想</a></li>
+    </ul>
+    <p class="en-note" lang="en" data-lang-only="ja">A tool for drawing: Utsushie shows your Windows PC's screen on an iPad, and what you draw on it with an Apple Pencil reaches your PC software with pressure and tilt. It is a free beta that you download from BOOTH; the app and its manual are in Japanese only. The TRPG and murder-mystery tools are on the first tab, and the tools for making doujinshi are on the second. This page is also in English and Korean (see the language links at the top).</p>
+  </div>
+
+  <section id="gear" aria-labelledby="gear-title">
+    <h2 id="gear-title">描く道具をそろえる</h2>
+    <p class="section-note">手元の iPad を、PC のソフトに描くための道具にします。</p>
+
+    <ul class="tools solo">
+      <li class="tool">
+        <a class="thumb" href="https://utsushie.pages.dev/" tabindex="-1" aria-hidden="true">
+          <img src="../thumbs/utsushie.webp" alt="" width="640" height="336" decoding="async">
+        </a>
+        <div class="tool-body">
+          <h3><a href="https://utsushie.pages.dev/">うつしえ</a><span class="label">ダウンロード</span><span class="label">ベータ版</span><span class="label" data-lang-only="en ko">日本語のみ</span></h3>
+          <p class="when"><span>こんなときに</span>iPad と Apple Pencil で、PC のソフトに直接描きたい</p>
+          <p class="desc">PC の画面が iPad に映り、その上を Apple Pencil で描くと、筆圧と傾きつきで PC のソフトに届きます。描きたい所だけを囲んで、iPad いっぱいに映すこともできます。「元に戻す」やツールの切り替えなどのボタンは画面の横に並び、PC で使っているソフトに合わせて自動で切り替わります。</p>
+          <dl class="spec">
+            <dt>種類</dt><dd>パソコンで動かすソフト（iPad は Safari でページを開くだけ）</dd>
+            <dt>使う場所</dt><dd>Blender のテクスチャペイントや、クリップスタジオなど</dd>
+            <dt>必要なもの</dt><dd>iPad・Apple Pencil・家の Wi-Fi</dd>
+            <dt>対応 OS</dt><dd>Windows 11（64 ビット）</dd>
+          </dl>
+          <div class="actions">
+            <a class="btn" href="https://utsushie.pages.dev/">ホームページを見る</a>
+            <a class="sub" href="https://booth.pm/ja/items/9508563">BOOTH でダウンロード</a>
+          </div>
+        </div>
+      </li>
+    </ul>
+  </section>
+
+  <section id="steps" aria-labelledby="steps-title">
+    <h2 id="steps-title">使い始めるまで</h2>
+    <p class="section-note" data-i18n>はじめての日の流れです。くわしい手順と、うまくいかないときの直し方は、<a href="https://utsushie.pages.dev/#start">うつしえのホームページ</a>にあります。</p>
+    <ol class="steps">
+      <li><b>ダウンロードして、展開する</b><span>BOOTH からダウンロードします（pixiv のアカウントが要ります）。PC にほかのソフトを入れる必要はありません。</span></li>
+      <li><b>PC で起動する</b><span>はじめに、Wi-Fi の設定と、接続の許可をします。起動すると、QR コードが出ます。</span></li>
+      <li><b>iPad で QR コードを読む</b><span>Safari でページが開きます。iPad に出た 4&nbsp;桁の番号を PC に入れると、描き始められます。</span></li>
+    </ol>
+  </section>
+
+  <section id="faq" aria-labelledby="faq-title">
+    <h2 id="faq-title">よくある質問</h2>
+    <p class="section-note">質問を押すと答えが開きます。</p>
+    <div class="faq">
+      <details>
+        <summary>お金はかかりますか？</summary>
+        <p>いまのベータ版は無料です。正式版（1.0）は、有料にする予定です。正式版が出たあとも、お手元のベータ版はそのままお使いいただけます。</p>
+      </details>
+      <details>
+        <summary>何をそろえれば使えますか？</summary>
+        <p>Windows 11 の PC、iPad と Apple Pencil、それに、PC と iPad の両方がつながる家の Wi-Fi です。Apple Pencil（USB-C）は筆圧に対応していないため、線の太さは変わりません。</p>
+      </details>
+      <details>
+        <summary>どんなソフトで使えますか？</summary>
+        <p>Windows のペン入力（Windows Ink）を受け取るソフトで使えます。Blender のテクスチャペイントや、クリップスタジオなどです。ソフトによっては、設定を 1&nbsp;か所変えると筆圧が効くようになります。変える所は、うつしえの説明書に書いてあります。</p>
+      </details>
+      <details>
+        <summary>PC の画面や描いた絵は、どこかに送られますか？</summary>
+        <p>インターネットへは何も送りません。PC の画面が見えるのは、家のネットワークの中にいて、PC の前で番号を入れて許可した iPad だけです。iPad と PC の間の通信は暗号化していないので、信用できるネットワークだけで使ってください。</p>
+      </details>
+      <details>
+        <summary>Apple や Microsoft の公式ツールですか？</summary>
+        <p>いいえ。個人が作った非公式のツールで、Apple や Microsoft、描くソフトの会社とは関係ありません。</p>
+      </details>
+      <details>
+        <summary>不具合を見つけたとき、要望があるときは？</summary>
+        <p data-i18n>このページのいちばん下の「<a href="#contact">不具合の報告・感想</a>」から送れます。どれも匿名で、Google アカウントもいりません。</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="contact" aria-labelledby="contact-title">
+    <h2 id="contact-title">不具合の報告・感想</h2>
+    <p class="section-note">どれも匿名で送れます。Google アカウントもいりません。</p>
+    <ul class="contact">
+      <li>
+        <h3>うつしえの不具合・動作報告</h3>
+        <p>うまく動いた報告も大歓迎です。どの PC と iPad で動くのかが分かるだけで、とても助かります。合言葉と、QR コードの写った画像は、送らないでください。</p>
+        <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSdzZFy_EYlQW6DbnUICXIhqqQzxIneqp5xNGZGqOnhG1V4ntQ/viewform">うつしえのフォームを開く</a>
+      </li>
+      <li>
+        <h3>感想・要望</h3>
+        <p>「こんな機能がほしい」「こう使っています」など、気軽にどうぞ。マシュマロで届きます。</p>
+        <a class="btn" href="https://marshmallow-qa.com/jisg2c3imbza76d">マシュマロを開く</a>
+      </li>
+    </ul>
+    <p class="contact-foot">個別のお返事はお約束できませんが、すべて目を通しています。</p>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p data-i18n>掲載しているツールは、いずれも個人が作った<strong>非公式</strong>のツールです。</p>
+    <p>iPad、Apple Pencil、Safari は、Apple Inc. の商標です。Windows は、Microsoft グループの企業の商標です。そのほかのソフトや製品の名前は、それぞれの会社の商標または登録商標です。</p>
+    <p>© 2026 shiki365（鯖の禊） ・ <a href="https://x.com/shiki36512">X</a> ・ <a href="https://github.com/shiki365">GitHub</a> ・<a href="https://sabunomisogi.booth.pm/">BOOTH</a> ・ <a href="https://sabunomisogi.booth.pm/items/8891048">開発を応援する</a></p>
+  </div>
+</footer>
+
+</body>
+</html>

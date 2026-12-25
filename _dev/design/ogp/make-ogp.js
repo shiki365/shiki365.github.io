@@ -11,6 +11,7 @@
  *   shiki365.github.io/thumbs/<tool>.webp   (640x336, for the cards of the hub page)
  *   shiki365.github.io/ogp.png              (made last, from four of the thumbnails)
  *   shiki365.github.io/doujin/ogp.png       ("hub-doujin": the doujin page, cut out of the two doujin tools' cards)
+ *   shiki365.github.io/oekaki/ogp.png       ("hub-oekaki": the drawing page, cut out of うつしえ's own picture on BOOTH)
  * The printer finder's card is a drawn sample without printer names or prices (on purpose: prices change).
  * Needs Node, Playwright (npm i playwright), python3 with Pillow, and Japanese fonts with a bold weight
  * (Yu Gothic UI on Windows; on Linux: fonts-noto-cjk). Previews use Google Fonts, so it needs the network.
@@ -82,6 +83,8 @@ const CARD_CSS = `
   body.hub .shot .cap { font-size: 17px; }
   /* hub with two pictures (the doujin page): taller pictures */
   body.hub.two .shots { height: 262px; margin-top: 36px; }
+  /* hub with one wide picture (the drawing page) */
+  body.hub.one .shots { height: 317px; margin-top: 30px; }
 `;
 const SCENE = "radial-gradient(ellipse at 30% 20%, #6d7fa8, transparent 60%), radial-gradient(ellipse at 80% 90%, #a8735a, transparent 55%)";
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -93,7 +96,7 @@ function cardHtml(c) {
   const foot = `<div class="foot"><span>${c.foot}</span><span class="url">${esc(c.url)}</span></div>`;
   let body;
   if (c.layout === "side") body = `<body class="side"><div class="text">${head}${foot}</div><div class="right">${c.right}</div></body>`;
-  else if (c.layout === "hub") body = `<body class="hub${c.two ? " two" : ""}">${head}${shotsHtml(c.shots)}</body>`;
+  else if (c.layout === "hub") body = `<body class="hub${c.two ? " two" : c.one ? " one" : ""}">${head}${shotsHtml(c.shots)}</body>`;
   else body = `<body>${head}<div class="rule"></div>${shotsHtml(c.shots)}${foot}</body>`;
   return `<!doctype html><html lang="ja"><head><meta charset="utf-8"><style>${CARD_CSS}</style></head>${body}</html>`;
 }
@@ -107,6 +110,13 @@ const HUB_DOUJIN = {
     { tool: "cover-print-maker", box: [601, 144, 1143, 527], cap: "表紙入稿メーカー" },                         // the preview, inside its frame
     { tool: "doujin-printer-finder", box: [600, 101, 1144, 409], cap: "同人誌の印刷所さがし", bg: "#10141a" },  // the first two sample results
   ],
+};
+// The drawing page's card (shiki365.github.io/oekaki/ogp.png, "hub-oekaki"): the middle of うつしえ's "how it works" picture,
+// the PC's window, the iPad's page and what goes between them. It draws no iPad (Apple does not allow that).
+const HUB_OEKAKI = {
+  layout: "hub", one: true, kicker: "お絵かき向け", title: "shiki365 のツール置き場",
+  tagline: "iPad を、Windows の液タブのように使う「うつしえ」",
+  cut: { src: path.join(WORK, "ipad-pen-tablet", "dist", "booth", "02-仕組み.png"), box: [50, 277, 1550, 713] },
 };
 // A part of a PNG as a data URL (Pillow, as in thumb()).
 function cutOut(src, box) {
@@ -430,6 +440,12 @@ im.resize((640, 336), Image.Resampling.LANCZOS).save(sys.argv[2], "WEBP", qualit
     const file = path.join(HUB, "doujin", "ogp.png");
     await render(browser, { ...HUB_DOUJIN, shots }, file);
     console.log("hub-doujin -> shiki365.github.io/doujin/ogp.png", Math.round(fs.statSync(file).size / 1024) + " KB");
+  }
+  if (!wanted.length || wanted.includes("hub-oekaki")) {
+    const { cut, ...card } = HUB_OEKAKI;
+    const file = path.join(HUB, "oekaki", "ogp.png");
+    await render(browser, { ...card, shots: [{ src: cutOut(cut.src, cut.box) }] }, file);
+    console.log("hub-oekaki -> shiki365.github.io/oekaki/ogp.png", Math.round(fs.statSync(file).size / 1024) + " KB");
   }
   await browser.close();
   server.close();

@@ -11,6 +11,7 @@ I18n.add("en", {
   "ジャンル": "Genre",
   "TRPG・マダミス": "TRPG & murder mystery",
   "同人誌づくり": "Making doujinshi",
+  "お絵かき": "Drawing",
   "同人誌の印刷所選びと、入稿データづくりのツールを置いています。どれも無料です。": "Tools for choosing a doujinshi printer and making print-ready files. All of them are free.",
   "ブラウザで使うツールに共通": "All browser tools",
   "無料": "Free",

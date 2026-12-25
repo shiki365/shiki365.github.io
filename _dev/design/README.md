@@ -85,7 +85,7 @@
 | ファイル | 中身 |
 | --- | --- |
 | `tool.css` | **ツール共通のスタイルの原本。** 各ツールの `index.html` の `<style>` の前半は、これと 1 文字も違わないようにします |
-| `hub.css` | 置き場サイト（リポジトリ直下の `index.html`）のスタイルの原本 |
+| `hub.css` | 置き場サイト（リポジトリ直下・`doujin/`・`oekaki/` の `index.html`）のスタイルの原本 |
 | `tool-only/<リポジトリ名>.css` | そのツールだけの部品のスタイル。`<style>` の後半（`---- This tool only` の段落）になります |
 | `apply.js` | ツールの `<style>` を `tool.css` ＋ ツールだけの部分に入れ替える。切り替えボタンがまだ無いツールには、それも入れる |
 | `new-tool.js` | 新しいツールのフォルダを、ひな形から作る |
@@ -156,7 +156,7 @@ node _dev\design\apply.js ..\cover-print-maker --version v1.1
 
 - `<style>` を、`tool.css` ＋ `tool-only/<リポジトリ名>.css`（あれば）に入れ替えます。何度実行しても同じ結果になります。
 - 切り替えボタンがまだ無いツールには、`theme.v1.js`、ボタンの置き場所、辞書の 5 語も入れます。
-- 置き場サイト自身（このリポジトリの直下の `index.html`）は、`node _dev\design\apply.js . --hub` で `hub.css` を入れます。
+- 置き場サイト自身（このリポジトリの直下と `doujin/`・`oekaki/` の `index.html`）は、`node _dev\design\apply.js . --hub` で `hub.css` を入れます。
 - `--version` を付けると、フッターの版と最終更新を書き換えます（日付は `--date 2026-11-13` で指定、省くと今日）。
 - HTML のほかの部分と、ツールの JS には触れません。
 
@@ -246,6 +246,7 @@ CHANNEL=msedge PYTHON=../kokofolia-apng/.venv/Scripts/python.exe node _dev/desig
 
 - Playwright と Python の Pillow、太字の日本語フォント（Noto Sans CJK）が要ります。ページ自体には関係ありません。
 - 載せるプリセットや文言は、`make-ogp.js` の中のツールごとの段落で決めています。新しいツールは、そこに 1 段落足します。
+- 置き場サイトのジャンルのページのカードは、`hub`（トップ）・`hub-doujin`・`hub-oekaki` で作ります。`hub-oekaki` は、うつしえの商品画像（手元の `ipad-pen-tablet/dist/booth/`）から切り出します。
 - **同人誌の印刷所さがしのカードには、実在の印刷所の名前と値段を出しません**（「印刷所 A」「〇〇,〇〇〇円」の絵にしてあります）。
 - 画像を差し替えても、SNS 側が古い画像を覚えていることがあります。
 

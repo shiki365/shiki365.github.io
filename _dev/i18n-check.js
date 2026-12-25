@@ -7,7 +7,7 @@
  * Reads <folder>/index.html, every *.js in <folder> except i18n.v1.js and lang.*.js, the scripts
  * index.html loads from another folder (<script src="../other-tool/data.v1.js">: data shared with
  * another tool, translated with this page's dictionaries; again not i18n.v1.js and lang.*.js, so the
- * hub's doujin/ page can load ../i18n.v1.js), and the dictionaries
+ * hub's doujin/ and oekaki/ pages can load ../i18n.v1.js), and the dictionaries
  * <folder>/lang.<code>.v1.js. Prints, for each language, the keys the page has
  * but the dictionary lacks (MISSING) and the dictionary keys nothing uses (UNUSED).
  * --keys prints every key instead, one JSON string per line (a start for a new dictionary).

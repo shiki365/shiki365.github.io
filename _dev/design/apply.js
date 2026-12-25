@@ -3,7 +3,7 @@
  * apply.js - put the shared look (tool.css) into a tool's page.
  *
  *   node _dev/design/apply.js <tool folder> [--extra <file.css>] [--version v1.2] [--date 2026-11-13]
- *   node _dev/design/apply.js . --hub        (the hub's pages: index.html at the root of this repository, and doujin/index.html)
+ *   node _dev/design/apply.js . --hub        (the hub's pages: index.html at the root of this repository, doujin/index.html and oekaki/index.html)
  *
  * <tool folder> is the folder with the tool's index.html (for the scene transition maker: its docs/).
  *
@@ -84,8 +84,8 @@ if (version) {
 
 fs.writeFileSync(file, html);
 
-// ---- the hub's other pages (doujin/) carry the same <style>, so --hub on the hub's root updates them too
-const subPages = hub && abs === HUB ? ["doujin"].map(d => path.join(HUB, d, "index.html")).filter(f => fs.existsSync(f)) : [];
+// ---- the hub's other pages (doujin/, oekaki/) carry the same <style>, so --hub on the hub's root updates them too
+const subPages = hub && abs === HUB ? ["doujin", "oekaki"].map(d => path.join(HUB, d, "index.html")).filter(f => fs.existsSync(f)) : [];
 for (const f of subPages) {
   const page = fs.readFileSync(f, "utf8");
   const s = page.indexOf("<style>"), e = page.indexOf("</style>");

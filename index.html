@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <script src="i18n.v1.js"></script>
-<script src="lang.en.v1.js?v=7"></script>
-<script src="lang.ko.v1.js?v=7"></script>
+<script src="lang.en.v1.js?v=9"></script>
+<script src="lang.ko.v1.js?v=9"></script>
 <script src="theme.v1.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>shiki365 のツール置き場 | TRPG・マダミスのオンセ・配信で使える無料ツール</title>
@@ -22,10 +22,10 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <style>
-  /* The hub pages (source: _dev/design/hub.css; the same <style> in index.html and doujin/index.html). "Verdigris", same look
-     as the tools: ink-navy surfaces and paper-white text (dark), a character sheet on paper (light), one verdigris signal color.
-     One page per genre (TRPG at /, doujinshi at /doujin/), switched by the tabs under the title. The tools are cards with
-     the picture on the left, two to a row. Colors are variables on :root. */
+  /* The hub pages (source: _dev/design/hub.css; the same <style> in index.html, doujin/index.html and oekaki/index.html).
+     "Verdigris", same look as the tools: ink-navy surfaces and paper-white text (dark), a character sheet on paper (light), one verdigris signal color.
+     One page per genre (TRPG at /, doujinshi at /doujin/, drawing at /oekaki/), switched by the tabs under the title.
+     The tools are cards with the picture on the left, two to a row. Colors are variables on :root. */
   :root {
     color-scheme: dark;
     --bg: #10141a; --panel: #171c24; --raised: #1e242e; --line: #2c3440; --line-soft: #222a35;
@@ -91,8 +91,8 @@
   .social a:hover { color: var(--fg); text-decoration: underline; }
   .social svg { width: 12px; height: 12px; fill: currentColor; flex: none; }
   /* Genre tabs: plain links to the hub's pages, standing on the header's bottom rule. The current page's tab opens into
-     the page. The marks: a die seen from a corner (TRPG, as in the title) and a bookmark ribbon (doujinshi). */
-  .genres { display: flex; flex-wrap: wrap; gap: 4px; margin: 20px 0 0; }
+     the page. The marks: a die seen from a corner (TRPG, as in the title), a bookmark ribbon (doujinshi) and a pencil (drawing). */
+  .genres { display: flex; gap: 4px; margin: 20px 0 0; }
   .genres a { display: inline-flex; align-items: center; gap: 10px; margin-bottom: -1px; padding: 9px 18px 10px;
               border: 1px solid transparent; border-bottom: 0; border-radius: 6px 6px 0 0;
               color: var(--muted); font-size: 15px; font-weight: 700; line-height: 1.5; text-decoration: none; }
@@ -101,6 +101,8 @@
   .gmark { flex: none; width: 10px; height: 10px; background: currentColor; }
   .gmark.die { transform: rotate(45deg); }
   .gmark.book { height: 14px; clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 74%, 0 100%); }
+  .gmark.pencil { width: 6px; height: 17px; margin-inline: 3px; transform: rotate(45deg);
+                  clip-path: polygon(0 0, 100% 0, 100% 16%, 0 16%, 0 25%, 100% 25%, 100% 68%, 50% 100%, 0 68%); }
   .genres a[aria-current=page] .gmark { background: var(--accent); }
 
   /* ---- Sections: the heading sits on a rule, like a section of a character sheet. */
@@ -121,6 +123,9 @@
   .tool { display: grid; grid-template-columns: 184px minmax(0, 1fr); gap: 14px; padding: 14px;
           background: var(--panel); border: 1px solid var(--frame); border-radius: 6px; }
   .tool:hover { border-color: var(--fg); }
+  /* A page with a single tool: its card takes the whole row, with a larger picture. */
+  .tools.solo { grid-template-columns: minmax(0, 1fr); }
+  @media (min-width: 861px) { .tools.solo .tool { grid-template-columns: 360px minmax(0, 1fr); gap: 20px; } }
   .thumb { display: block; aspect-ratio: 1200 / 630; align-self: start; overflow: hidden; background: var(--thumb-bg);
            border: 1px solid var(--line); border-radius: 4px; }
   .thumb img { display: block; width: 100%; height: 100%; object-fit: cover; }
@@ -179,9 +184,13 @@
   @media (max-width: 560px) {
     .wrap { padding-inline: 14px; }
     h1 { font-size: 22px; }
-    .genres a { flex: 1 1 0; min-width: 0; gap: 8px; padding: 8px 10px 9px; font-size: 14px; }
+    .genres { gap: 2px; }
+    .genres a { flex: 1 1 auto; justify-content: center; gap: 6px; padding: 9px 8px 10px; font-size: 13px; }
     .tool { grid-template-columns: minmax(0, 1fr); gap: 10px; padding: 12px; }
   }
+  /* The three Japanese tabs keep to one line each down to 320px: narrower phones do without the marks. (The longer
+     English and Korean names break inside their tabs; the tabs always stay in one row, on the header's rule.) */
+  @media (max-width: 374px) { .genres a { padding-inline: 6px; } .genres .gmark { display: none; } }
   @media (prefers-reduced-motion: no-preference) {
     .tool, .btn, .jump a, .genres a { transition: border-color .12s, background-color .12s; }
   }
@@ -203,6 +212,7 @@
     <nav class="genres" aria-label="ジャンル">
       <a href="./" aria-current="page"><span class="gmark die" aria-hidden="true"></span>TRPG・マダミス</a>
       <a href="doujin/"><span class="gmark book" aria-hidden="true"></span>同人誌づくり</a>
+      <a href="oekaki/"><span class="gmark pencil" aria-hidden="true"></span>お絵かき</a>
     </nav>
   </div>
 </header>
@@ -224,7 +234,7 @@
       <li><a href="#faq">よくある質問</a></li>
       <li><a href="#contact">不具合の報告・感想</a></li>
     </ul>
-    <p class="en-note" lang="en" data-lang-only="ja">Free tools for CCFOLIA and online TRPG / murder-mystery streaming: a reader that copies text from two-column PDFs without mixing the columns, a maker that turns a scenario's NPC data into CCFOLIA pieces, makers for foreground frames and scene-transition animations, and OBS status bars, chat windows and message boxes, plus a small app you download to link OBS with Discord. The browser tools need no sign-up and no install, and nothing you make is uploaded. Tools for making doujinshi (printed self-published books) are on the second tab. This page and all the browser tools are also in English and Korean (see the language links at the top).</p>
+    <p class="en-note" lang="en" data-lang-only="ja">Free tools for CCFOLIA and online TRPG / murder-mystery streaming: a reader that copies text from two-column PDFs without mixing the columns, a maker that turns a scenario's NPC data into CCFOLIA pieces, makers for foreground frames and scene-transition animations, and OBS status bars, chat windows and message boxes, plus a small app you download to link OBS with Discord. The browser tools need no sign-up and no install, and nothing you make is uploaded. Tools for making doujinshi (printed self-published books) are on the second tab, and a tool for drawing with an iPad on a Windows PC is on the third. This page and all the browser tools are also in English and Korean (see the language links at the top).</p>
   </div>
 
   <section id="prep" aria-labelledby="prep-title">

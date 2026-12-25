@@ -14,6 +14,7 @@ SIZE = (640, 336)  # 2x the card width on a desktop, same ratio as OGP (1200x630
 
 # thumbnail name -> source image. Sources with another ratio are centre-cropped.
 SOURCES: dict[str, Path] = {
+    "utsushie": WORK / "utsushie-site" / "out" / "beta" / "assets" / "ogp.png",
     "pdf-column-reader": WORK / "pdf-column-reader" / "ogp.png",
     "npc-piece-maker": WORK / "npc-piece-maker" / "ogp.png",
     "scene-maker": WORK / "kokofolia-scenes" / "ogp.png",
