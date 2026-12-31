@@ -18,6 +18,7 @@ SOURCES: dict[str, Path] = {
     "utsushie": WORK / "utsushie-site" / "out" / "beta" / "assets" / "ogp.png",
     "pdf-column-reader": WORK / "pdf-column-reader" / "ogp.png",
     "npc-piece-maker": WORK / "npc-piece-maker" / "ogp.png",
+    "button-sign-maker": WORK / "button-sign-maker" / "ogp.png",
     "scene-maker": WORK / "kokofolia-scenes" / "ogp.png",
     "character-batch-maker": WORK / "kokofolia-characters" / "ogp.png",
     "doujin-printer-finder": WORK / "doujin-printer-finder" / "ogp.png",

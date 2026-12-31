@@ -225,6 +225,41 @@ const CARDS = {
       foot: "何体でもまとめて読み取り・<b>無料</b>・登録不要", url: "shiki365.github.io/npc-piece-maker",
       shots: [{ src: await part("#memo", 376), cap: "書き方が違っても、貼るだけ（PDF のコピーでも）" }, { src: await part("#sheet", 440), cap: "駒をコピーして、盤面で Ctrl+V" }] };
   },
+  "button-sign-maker": async (b, base) => {
+    const pg = await openTool(b, base + "button-sign-maker/", 1100);
+    // Plates drawn by the tool itself, side by side: [design, label, icon].
+    const grid = (list, cols, cell) => pg.evaluate(async ([list, cols, [w, h]]) => {
+      const P = window.SignPresets, M = window.SignModel, plates = [], gap = 12;
+      for (const design of new Set(list.map(row => row[0]))) {
+        const s = M.defaultState(), rows = list.filter(row => row[0] === design);
+        M.applyDesign(s, design);
+        s.board = { w, h };
+        s.items = rows.map(row => M.newItem(row[1], "", row[2]));
+        const web = P.FONTS[s.text.font].web;
+        if (web) {
+          const link = document.createElement("link");
+          link.rel = "stylesheet";
+          link.href = "https://fonts.googleapis.com/css2?family=" + web[0].replace(/ /g, "+") + ":wght@" + web[1] + "&display=block";
+          await new Promise(done => { link.onload = link.onerror = done; document.head.append(link); });
+          await document.fonts.load(`${web[1]} 40px "${web[0]}"`, rows.map(row => row[1]).join("") + "\u6c38H");
+        }
+        rows.forEach((row, i) => { plates[list.indexOf(row)] = window.SignRender.image(s, i, 3); });
+      }
+      const pw = w * 24, ph = h * 24, rows = Math.ceil(plates.length / cols), out = document.createElement("canvas"), x = out.getContext("2d");
+      out.width = (cols * (pw + gap) - gap) * 3; out.height = (rows * (ph + gap) - gap) * 3;
+      plates.forEach((p, i) => x.drawImage(p, (i % cols) * (pw + gap) * 3, Math.floor(i / cols) * (ph + gap) * 3));
+      return out.toDataURL();
+    }, [list, cols, cell]);
+    return { kicker: "ココフォリアの盤面に置く画像", title: "ボタン・看板メーカー", tagline: "板の文字を並べるだけで、同じデザインのボタンや看板をまとめて作成",
+      foot: "押したときに送る文も用意できる・<b>無料</b>・登録不要", url: "shiki365.github.io/button-sign-maker",
+      shots: [
+        { src: await grid([["wood", "書斎を調べる", "book"], ["wood", "鍵のかかった扉", "lock"], ["wood", "聞き耳を立てる", "ear"], ["wood", "1D100", "dice"], ["wood", "SANチェック", "eye"], ["wood", "次の場面へ", "right"]], 2, [8, 3]),
+          cap: "文字を打った数だけ、まとめて", onscene: true },
+        { src: await grid([["neon", "電源を入れる", "bolt"], ["parchment", "宝の地図", "map"], ["solid", "たたかう", "sword"], ["blackboard", "1D100", "dice"], ["sf", "扉を開ける", "key"], ["road", "地下室へ", "none"],
+          ["horror", "振り返る", "eye"], ["glass", "聞き耳", "ear"], ["rpg", "はなす", "talk"], ["stone", "台座を調べる", "search"], ["capsule", "笑顔", "smile"], ["bubble", "ヒント", "question"]], 3, [8, 3]),
+          cap: "デザイン 23 種、アイコン 50 個", onscene: true },
+      ] };
+  },
   "chat-window-maker": async (b, base) => {
     const pg = await openTool(b, base + "chat-window-maker/");
     const shots = await presetShots(pg, [["dicebox", "ダイスウィンドウ", "main"], ["secretLetter", "秘匿チャット（手紙）", "secret"], ["secretHud", "秘匿通信（SF）", "secret"]], { tab: "window" });

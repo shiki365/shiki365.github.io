@@ -1,0 +1,57 @@
+  /* ---- This tool only (button and sign maker): the board preview, the list of plates, icons, designs, texts to copy. */
+  textarea { resize: vertical; line-height: 1.5; }
+  .with-button { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px; align-items: center; }
+  .row.wide > label { color: var(--muted); }
+
+  /* The board: plates in a row, one cell apart. --cell is one cell of CCFOLIA's board at the shown size. */
+  .stage { display: block; padding: 0; min-height: 200px; max-height: min(62vh, 720px); overflow: auto; }
+  .board { --cell: 24px; display: flex; flex-wrap: wrap; align-items: flex-start; align-content: flex-start; gap: var(--cell);
+           padding: var(--cell); min-height: 200px; }
+  .board.grid { background-image: linear-gradient(to right, rgba(255, 255, 255, .28) 1px, transparent 1px), linear-gradient(rgba(255, 255, 255, .28) 1px, transparent 1px);
+                background-size: var(--cell) var(--cell); }
+  .bg-light .board.grid, .bg-checker .board.grid { background-image: linear-gradient(to right, rgba(0, 0, 0, .22) 1px, transparent 1px), linear-gradient(rgba(0, 0, 0, .22) 1px, transparent 1px); }
+  /* A plate has no frame of its own, so that nothing looks like part of the image; the chosen one gets a dashed line. */
+  .piece { display: block; border: 0; border-radius: 0; padding: 0; background: none; outline: 1px dashed transparent; outline-offset: 3px; line-height: 0; }
+  .piece:hover { background: none; outline-color: rgba(255, 255, 255, .7); }
+  .piece[aria-pressed=true] { outline: 2px dashed #ff40a0; }
+  .bg-light .piece:hover, .bg-checker .piece:hover { outline-color: rgba(0, 0, 0, .6); }
+  .piece:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .piece canvas { display: block; }
+  /* The see-through button would not be seen at all. */
+  .board.blank .piece { background: repeating-linear-gradient(45deg, rgba(255, 64, 160, .3) 0 6px, transparent 6px 12px); outline-color: #ff40a0; }
+
+  .plates { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 3px; max-height: 264px; overflow: auto; }
+  .plates button { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 0 8px; width: 100%; padding: 4px 8px; text-align: left; border-color: var(--line); background: transparent; }
+  .plates button:hover { background: var(--control); }
+  .plates button[aria-pressed=true] { border-color: var(--accent); background: var(--pick); box-shadow: inset 2px 0 0 var(--accent); }
+  .plates .no { color: var(--muted); font-family: var(--mono); font-size: 12px; text-align: right; }
+  .plates .what { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .plates .what i { color: var(--muted); font-style: normal; font-size: 12px; margin-left: 8px; }
+  .plate-tools { margin-top: 8px; }
+  .stage-wrap .size-note { margin: 0; }
+
+  .icons { display: grid; grid-template-columns: repeat(auto-fill, minmax(32px, 1fr)); gap: 3px; }
+  .icons button { padding: 0; height: 32px; display: grid; place-items: center; border-color: var(--line); background: var(--field); }
+  .icons button[aria-pressed=true] { border-color: var(--accent); background: var(--pick); box-shadow: inset 0 0 0 1px var(--accent); }
+  .icons svg { width: 20px; height: 20px; display: block; }
+
+  .designs { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 6px; margin-top: 8px; }
+  .designs button { display: grid; grid-template-rows: 54px auto; gap: 4px; justify-items: center; align-items: center; padding: 6px 4px 5px; border-color: var(--line); background: var(--field); font-size: 11px; line-height: 1.35; }
+  /* Thumbnails of transparent images sit on the same dark ground in both themes. */
+  .designs .thumb { width: 100%; height: 54px; display: grid; place-items: center; background: #4a5470; border-radius: 2px; overflow: hidden; }
+  .designs canvas { display: block; max-width: 94%; max-height: 48px; }
+  .designs button[aria-pressed=true] { border-color: var(--accent); background: var(--pick); box-shadow: inset 0 0 0 1px var(--accent); }
+
+  .lint { list-style: none; margin: 6px 0 0; padding: 0; display: grid; gap: 4px; font-size: 12px; line-height: 1.6; }
+  .lint li { padding-left: 10px; border-left: 2px solid var(--line); color: var(--muted); }
+  .lint li.warn { border-left-color: var(--warn); color: var(--warn); }
+  .steps { padding-left: 1.6em; }
+  .steps li { margin-top: 4px; }
+
+  .sends { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; max-height: 230px; overflow: auto; }
+  .sends:empty { display: none; }
+  .sends li { display: grid; grid-template-columns: auto minmax(0, 10em) minmax(0, 1fr); gap: 10px; align-items: center; }
+  .sends button.done { border-color: var(--accent); color: var(--accent); }
+  .sends .label, .sends code { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .sends code { color: var(--muted); font-family: var(--mono); font-size: 12px; }
+  @media (max-width: 480px) { .sends li { grid-template-columns: auto minmax(0, 1fr); } .sends code { grid-column: 2; } }

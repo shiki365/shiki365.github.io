@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <script src="i18n.v1.js"></script>
-<script src="lang.en.v1.js?v=10"></script>
-<script src="lang.ko.v1.js?v=10"></script>
+<script src="lang.en.v1.js?v=11"></script>
+<script src="lang.ko.v1.js?v=11"></script>
 <script src="theme.v1.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>shiki365 のツール置き場 | TRPG・マダミスのオンセ・配信で使える無料ツール</title>
-<meta name="description" content="TRPG やマダミスのオンラインセッション・配信で使う無料ツールの一覧です。2段組の PDF からの文章のコピー、シナリオの NPC の駒づくり、TRPG『怪談白物語』の GM 用の進行ボード、場面転換のアニメーション、ココフォリアの前景に使う枠、OBS に映すステータスバー、Discord 連動のルームプレートなど。">
+<meta name="description" content="TRPG やマダミスのオンラインセッション・配信で使う無料ツールの一覧です。2段組の PDF からの文章のコピー、シナリオの NPC の駒づくり、TRPG『怪談白物語』の GM 用の進行ボード、盤面に置くボタンや看板、場面転換のアニメーション、ココフォリアの前景に使う枠、OBS に映すステータスバー、Discord 連動のルームプレートなど。">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="shiki365 のツール置き場">
 <meta property="og:title" content="shiki365 のツール置き場">
@@ -235,7 +235,7 @@
       <li><a href="#faq">よくある質問</a></li>
       <li><a href="#contact">不具合の報告・感想</a></li>
     </ul>
-    <p class="en-note" lang="en" data-lang-only="ja">Free tools for CCFOLIA and online TRPG / murder-mystery streaming: a reader that copies text from two-column PDFs without mixing the columns, a maker that turns a scenario's NPC data into CCFOLIA pieces, a game master's board for the TRPG Kaidan Hakumonogatari, makers for foreground frames and scene-transition animations, and OBS status bars, chat windows and message boxes, plus a small app you download to link OBS with Discord. The browser tools need no sign-up and no install, and nothing you make is uploaded. Tools for making doujinshi (printed self-published books) are on the second tab, and a tool for drawing with an iPad on a Windows PC is on the third. This page and all the browser tools are also in English and Korean (see the language links at the top).</p>
+    <p class="en-note" lang="en" data-lang-only="ja">Free tools for CCFOLIA and online TRPG / murder-mystery streaming: a reader that copies text from two-column PDFs without mixing the columns, a maker that turns a scenario's NPC data into CCFOLIA pieces, a game master's board for the TRPG Kaidan Hakumonogatari, makers for buttons and signs to put on CCFOLIA's board, foreground frames and scene-transition animations, and OBS status bars, chat windows and message boxes, plus a small app you download to link OBS with Discord. The browser tools need no sign-up and no install, and nothing you make is uploaded. Tools for making doujinshi (printed self-published books) are on the second tab, and a tool for drawing with an iPad on a Windows PC is on the third. This page and all the browser tools are also in English and Korean (see the language links at the top).</p>
   </div>
 
   <section id="prep" aria-labelledby="prep-title">
@@ -311,9 +311,28 @@
 
   <section id="assets" aria-labelledby="assets-title">
     <h2 id="assets-title">盤面の素材を作る</h2>
-    <p class="section-note">盤面に重ねる枠や、場面を切り替える動く画像を作ります。</p>
+    <p class="section-note">盤面に置くボタンと看板、盤面に重ねる枠、場面を切り替える動く画像を作ります。</p>
 
     <ul class="tools">
+      <li class="tool">
+        <a class="thumb" href="https://shiki365.github.io/button-sign-maker/" tabindex="-1" aria-hidden="true">
+          <img src="thumbs/button-sign-maker.webp" alt="" width="640" height="336" decoding="async">
+        </a>
+        <div class="tool-body">
+          <h3><a href="https://shiki365.github.io/button-sign-maker/">ボタン・看板メーカー</a></h3>
+          <p class="when"><span>こんなときに</span>盤面に、押せるボタンや看板を並べたい</p>
+          <p class="desc">「書斎を調べる」「1D100」のように板の文字を並べて打つと、同じデザインの画像がまとめてできます。木札・羊皮紙・ネオンなど 23&nbsp;種のデザインと、50&nbsp;個のアイコンつき。押したときにチャットへ送る文（ダイスやダイス表、立ち絵やシーンの切り替えなど）も一緒に用意して、パネルに貼れます。カットインの絵と、カットインを出しておく長さを決める無音の音も作れます。</p>
+          <dl class="spec">
+            <dt>作れるもの</dt><dd>PNG 画像（まとめて保存）と、押したときに送る文</dd>
+            <dt>使う場所</dt><dd>ココフォリアの盤面（スクリーンパネル）・カットイン</dd>
+          </dl>
+          <div class="actions">
+            <a class="btn" href="https://shiki365.github.io/button-sign-maker/">ツールを開く</a>
+            <a class="sub" href="https://github.com/shiki365/button-sign-maker">ソースコード（GitHub）</a>
+          </div>
+        </div>
+      </li>
+
       <li class="tool">
         <a class="thumb" href="https://shiki365.github.io/foreground-frame-maker/" tabindex="-1" aria-hidden="true">
           <img src="thumbs/foreground-frame-maker.webp" alt="" width="640" height="336" decoding="async">
@@ -385,7 +404,7 @@
         <div class="tool-body">
           <h3><a href="https://shiki365.github.io/chat-window-maker/">チャットウィンドウメーカー</a></h3>
           <p class="when"><span>こんなときに</span>配信画面に、ダイスの結果や秘匿チャットを出したい</p>
-          <p class="desc">ココフォリアのダイスの結果や秘匿チャットを、OBS に好きなデザインで映すための CSS を作ります。窓・見出し・文字・成否の色・動き（出してから数秒で消すこともできます）を選び、プレビューでメッセージを送って確かめてからコピーできます。</p>
+          <p class="desc">ココフォリアのダイスの結果や秘匿チャットを、OBS に好きなデザインで映すための CSS を作ります。窓・見出し・文字・成否の色・動き（出してから数秒で消すこともできます）を選び、プレビューでメッセージを送って確かめてからコピーできます。話し手ごとに位置や色を分けて、メッセージアプリのように左右に並べることもできます。</p>
           <dl class="spec">
             <dt>作れるもの</dt><dd>OBS の「カスタム CSS」</dd>
             <dt>使う場所</dt><dd>OBS のブラウザソース</dd>
@@ -467,7 +486,7 @@
       </details>
       <details>
         <summary>作りかけのデザインは残りますか？</summary>
-        <p>NPC駒メーカー・怪談白物語 進行ボード・前景フレームメーカー・ステータスバーメーカーは、作業中の内容をブラウザに自動で保存します。次に同じブラウザで開くと続きから始まります。</p>
+        <p>NPC駒メーカー、怪談白物語 進行ボード、ボタン・看板メーカー、前景フレームメーカー、メッセージボックスメーカー、チャットウィンドウメーカー、ステータスバーメーカーは、作業中の内容をブラウザに自動で保存します。次に同じブラウザで開くと続きから始まります。</p>
         <p>別のパソコンやブラウザで続けたいときは、ツールの中でプロジェクトファイルを保存し、移った先で読み込んでください。</p>
       </details>
       <details>
@@ -496,7 +515,7 @@
     <ul class="contact">
       <li>
         <h3>ブラウザのツールの不具合</h3>
-        <p>2段組PDFリーダー・NPC駒メーカー・怪談白物語 進行ボード・メッセージボックスメーカー・ステータスバーメーカー・チャットウィンドウメーカー・前景フレームメーカー・場面転換素材メーカーで、うまく動かないところを見つけたときに。</p>
+        <p>2段組PDFリーダー、NPC駒メーカー、怪談白物語 進行ボード、ボタン・看板メーカー、前景フレームメーカー、場面転換素材メーカー、メッセージボックスメーカー、チャットウィンドウメーカー、ステータスバーメーカーで、うまく動かないところを見つけたときに。</p>
         <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSdXyHj5EYg-6JEV71orw61fyTTml3Cy9D-BP_EuuMHX6oUNcQ/viewform">報告フォームを開く</a>
       </li>
       <li>

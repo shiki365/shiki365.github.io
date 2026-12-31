@@ -58,8 +58,7 @@ I18n.add("en", {
 
   "チャットウィンドウメーカー": "Chat Window Maker",
   "配信画面に、ダイスの結果や秘匿チャットを出したい": "Showing dice results and secret chats on stream",
-  "ココフォリアのダイスの結果や秘匿チャットを、OBS に好きなデザインで映すための CSS を作ります。窓・見出し・文字・成否の色・動き（出してから数秒で消すこともできます）を選び、プレビューでメッセージを送って確かめてからコピーできます。":
-    "Makes CSS that shows CCFOLIA's dice results and secret chats in OBS, in a design of your choice. Choose the window, heading, text, success and failure colors and motion (messages can also vanish after a few seconds), and try it with messages in the preview before copying.",
+  "ココフォリアのダイスの結果や秘匿チャットを、OBS に好きなデザインで映すための CSS を作ります。窓・見出し・文字・成否の色・動き（出してから数秒で消すこともできます）を選び、プレビューでメッセージを送って確かめてからコピーできます。話し手ごとに位置や色を分けて、メッセージアプリのように左右に並べることもできます。": "Makes CSS that shows CCFOLIA's dice results and secret chats in OBS, in a design of your choice. Choose the window, heading, text, success and failure colors and motion (messages can also vanish after a few seconds), and try it with messages in the preview before copying. Each speaker can also have a side and a color of their own, like in a messaging app.",
 
   "ステータスバーメーカー": "Status Bar Maker",
   "配信画面に、キャラの HP や SAN 値を出したい": "Showing characters' HP and SAN on stream",
@@ -72,6 +71,11 @@ I18n.add("en", {
     "Makes frame images for CCFOLIA's foreground. Combine corner shapes, colors and ornaments such as ivy or flowers, and export variations for weather or time of day all at once.",
   "PNG 画像（窓の部分が透明）。差分は ZIP でまとめて": "PNG images (transparent window); variations together as a ZIP",
   "ココフォリアの前景": "CCFOLIA's foreground",
+  "ボタン・看板メーカー": "Button & Sign Maker",
+  "盤面に、押せるボタンや看板を並べたい": "Putting signs, and buttons to press, on the board",
+  "「書斎を調べる」「1D100」のように板の文字を並べて打つと、同じデザインの画像がまとめてできます。木札・羊皮紙・ネオンなど 23 種のデザインと、50 個のアイコンつき。押したときにチャットへ送る文（ダイスやダイス表、立ち絵やシーンの切り替えなど）も一緒に用意して、パネルに貼れます。カットインの絵と、カットインを出しておく長さを決める無音の音も作れます。": "Type labels such as “Search the study” or “1D100” in a list, and you get a picture of each, all in the same design. There are 23 designs (wooden plates, parchment, neon and more) and 50 icons. You can also prepare the text a button sends to the chat when pressed (dice, dice tables, switching a standing image or the scene, and so on) and paste it into the panel. It makes pictures for cut-ins too, and silent sounds that set how long a cut-in stays.",
+  "PNG 画像（まとめて保存）と、押したときに送る文": "PNG images (saved all at once) and the texts to send when pressed",
+  "ココフォリアの盤面（スクリーンパネル）・カットイン": "CCFOLIA's board (screen panels) and cut-ins",
 
   "場面転換素材メーカー": "Scene Transition Maker",
   "暗転やワイプで、場面を切り替える演出を入れたい": "Changing scenes with fades and wipes",
@@ -112,8 +116,7 @@ I18n.add("en", {
   "読み込んだ画像や入力した内容は、どこかに送られますか？": "Are my images or input sent anywhere?",
   "ブラウザで使うツールでは、送られません。処理はすべて、お使いのブラウザの中だけで行われます。": "Not with the browser tools. Everything happens inside your own browser.",
   "作りかけのデザインは残りますか？": "Is my unfinished work kept?",
-  "NPC駒メーカー・怪談白物語 進行ボード・前景フレームメーカー・ステータスバーメーカーは、作業中の内容をブラウザに自動で保存します。次に同じブラウザで開くと続きから始まります。":
-    "The NPC Piece Maker, Kaidan Hakumonogatari Board, Foreground Frame Maker and Status Bar Maker save your work in the browser automatically, so you carry on where you left off when you open them again in the same browser.",
+  "NPC駒メーカー、怪談白物語 進行ボード、ボタン・看板メーカー、前景フレームメーカー、メッセージボックスメーカー、チャットウィンドウメーカー、ステータスバーメーカーは、作業中の内容をブラウザに自動で保存します。次に同じブラウザで開くと続きから始まります。": "The NPC Piece Maker, Kaidan Hakumonogatari Board, Button & Sign Maker, Foreground Frame Maker, Message Box Maker, Chat Window Maker and Status Bar Maker save your work in the browser automatically, so you carry on where you left off when you open them again in the same browser.",
   "別のパソコンやブラウザで続けたいときは、ツールの中でプロジェクトファイルを保存し、移った先で読み込んでください。":
     "To continue on another computer or browser, save a project file in the tool and open it there.",
   "スマホでも使えますか？": "Can I use them on a phone?",
@@ -127,8 +130,7 @@ I18n.add("en", {
 
   "どれも匿名で送れます。Google アカウントもいりません。": "Everything is anonymous, and no Google account is needed. The forms are in Japanese, but you are welcome to write in English.",
   "ブラウザのツールの不具合": "Browser tool bugs",
-  "2段組PDFリーダー・NPC駒メーカー・怪談白物語 進行ボード・メッセージボックスメーカー・ステータスバーメーカー・チャットウィンドウメーカー・前景フレームメーカー・場面転換素材メーカーで、うまく動かないところを見つけたときに。":
-    "When something does not work in the Two-Column PDF Reader, NPC Piece Maker, Kaidan Hakumonogatari Board, Message Box Maker, Status Bar Maker, Chat Window Maker, Foreground Frame Maker or Scene Transition Maker. Translation errors too.",
+  "2段組PDFリーダー、NPC駒メーカー、怪談白物語 進行ボード、ボタン・看板メーカー、前景フレームメーカー、場面転換素材メーカー、メッセージボックスメーカー、チャットウィンドウメーカー、ステータスバーメーカーで、うまく動かないところを見つけたときに。": "When something does not work in the Two-Column PDF Reader, NPC Piece Maker, Kaidan Hakumonogatari Board, Button & Sign Maker, Foreground Frame Maker, Scene Transition Maker, Message Box Maker, Chat Window Maker or Status Bar Maker. Translation errors too.",
   "報告フォームを開く": "Open the report form",
   "在室灯の不具合・動作報告": "Zaishitsutou bugs and reports",
   "うまく動いた報告も大歓迎です。どの環境で動いたかが分かるだけで、とても助かります。": "\"It works\" reports are very welcome too. Just knowing which setup it ran on helps a lot.",
@@ -174,7 +176,7 @@ I18n.add("en", {
     "The Kaidan Hakumonogatari Board is published non-commercially, following the rules of the original game, so it is not part of what this support is for.",
   "盤面の素材を作る": "Materials for the board",
   "配信画面に映す": "Show it on stream",
-  "盤面に重ねる枠や、場面を切り替える動く画像を作ります。": "Frames to lay over the board, and animated images for scene changes.",
+  "盤面に置くボタンと看板、盤面に重ねる枠、場面を切り替える動く画像を作ります。": "Buttons and signs to put on the board, frames to lay over it, and animated images for scene changes.",
   "ココフォリアの画面や Discord の通話を、OBS の配信画面に好きなデザインで映します。": "Show CCFOLIA and your Discord call on your OBS stream, in a design of your choice.",
   "ダウンロード": "Download",
 

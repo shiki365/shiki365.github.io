@@ -19,7 +19,7 @@
 | `thumbs/` | カードのサムネイル（640×336）。各ツールの `ogp.png` や BOOTH の商品画像を縮めたもの |
 | `ogp.png` | トップの URL を SNS に貼ったときのカード画像（ほかのジャンルのページは `doujin/ogp.png` と `oekaki/ogp.png`） |
 | `favicon.svg` | タブのアイコン |
-| `_dev/` | サムネイルと OGP 画像を作るためのファイルと、辞書の漏れを調べる `i18n-check.js`、デザインの原本と道具（`design/`）、決めるまでの案の記録（`design-proposals/`）。`_` で始まるので GitHub Pages（Jekyll）では公開されない |
+| `_dev/` | サムネイルと OGP 画像を作るためのファイルと、辞書の漏れを調べる `i18n-check.js`、`?v=` の上げ忘れを調べる `version-check.js`、デザインの原本と道具（`design/`）、決めるまでの案の記録（`design-proposals/`）。`_` で始まるので GitHub Pages（Jekyll）では公開されない |
 
 見た目はツールと同じ（2026-11 に一新。「緑青」: 暗い地に緑青の差し色、ライトは紙の地。まとまりごとに枠を付け、設定の見出しは罫線の上に置く）。原本は `_dev/design/hub.css` で、`node _dev\design\apply.js . --hub` で 3 つのページ（直下と `doujin/`・`oekaki/`）の `<style>` に同じものが入る。各ツールの原本は同じフォルダの `tool.css`。新しいツールのひな形、各ツールへの入れ方、確かめ方、色の表、守ることも、`_dev/design/README.md` にある。色はすべて `:root` の変数（`--bg` `--panel` `--accent` `--button` など）で持ち、ライトでは変数の値だけを差し替える。主ボタンは、ダークは緑青の地に濃い文字、ライトは深い緑青の地に白い文字。決めるまでに比べた案は `_dev/design-proposals/README.md` にある。
 
@@ -33,7 +33,7 @@
 | --- | --- | --- |
 | セッションの準備をする | `#prep` | シナリオの PDF からの文章のコピー、シナリオの NPC の駒 |
 | セッションを進める | `#play` | TRPG『怪談白物語』の GM 用の進行ボード |
-| 盤面の素材を作る | `#assets` | 前景の枠、場面転換の動く画像 |
+| 盤面の素材を作る | `#assets` | 盤面に置くボタンと看板、前景の枠、場面転換の動く画像 |
 | 配信画面に映す | `#stream` | OBS に映すツール。BOOTH で配布している在室灯もここ（「ダウンロード」の札） |
 | ブラウザのツールの使い方 | — | 3 手順 |
 | よくある質問 | `#faq` | |
@@ -123,3 +123,10 @@
 このユーザーサイトは、push しただけで Settings → Pages が「ブランチ `main`・フォルダ `/ (root)`」になった（手で設定する必要はなかった）。
 
 HTML は数分ほどキャッシュされることがあるので、更新直後の確認は `Ctrl+F5` で。
+
+JS・CSS・辞書を直したら、`index.html` で読み込むところの `?v=` も上げる（ブラウザは前に読んだファイルを覚えているので、上げ忘れると、新しいページが古い JS で動く）。上げ忘れは push する前に調べる。公開中の版（`origin/main`）と比べて、中身が変わったのに番号が同じファイルを `MISSED` と出す。
+
+```powershell
+node _dev\version-check.js . doujin                 # このサイト
+node _dev\version-check.js ..\kokofolia-chatwindow  # ツール（並べて何本でも）
+```

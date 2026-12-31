@@ -37,6 +37,7 @@
   textarea#memo { min-height: 290px; }
   textarea#table { min-height: 200px; white-space: pre; overflow: auto; tab-size: 12; }
   textarea#optCommon { min-height: 80px; resize: vertical; line-height: 1.6; }
+  .with-button { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px; align-items: center; }
   textarea#pasteJson { min-height: 70px; resize: vertical; margin-top: 8px; font-family: var(--mono); font-size: 12px; }
   textarea[readonly] { opacity: .55; cursor: not-allowed; }
   .input-btns { margin-top: 8px; align-items: center; }

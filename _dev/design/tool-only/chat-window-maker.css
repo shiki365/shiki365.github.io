@@ -1,0 +1,6 @@
+  /* ---- This tool only (chat window maker): six tabs, one card per speaker. */
+  .tabbar button { padding-inline: 3px; }
+  .speaker { border: 1px solid var(--line); border-radius: 4px; background: var(--raised); padding: 9px 10px 10px; margin-top: 10px; }
+  .speaker-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; align-items: center; }
+  .color-code { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 8px; align-items: center; }
+  .color-code input[type=text] { font-family: var(--mono); }
