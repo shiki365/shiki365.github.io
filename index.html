@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <script src="i18n.v1.js"></script>
-<script src="lang.en.v1.js?v=9"></script>
-<script src="lang.ko.v1.js?v=9"></script>
+<script src="lang.en.v1.js?v=10"></script>
+<script src="lang.ko.v1.js?v=10"></script>
 <script src="theme.v1.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>shiki365 のツール置き場 | TRPG・マダミスのオンセ・配信で使える無料ツール</title>
-<meta name="description" content="TRPG やマダミスのオンラインセッション・配信で使う無料ツールの一覧です。2段組の PDF からの文章のコピー、シナリオの NPC の駒づくり、場面転換のアニメーション、ココフォリアの前景に使う枠、OBS に映すステータスバー、Discord 連動のルームプレートなど。">
+<meta name="description" content="TRPG やマダミスのオンラインセッション・配信で使う無料ツールの一覧です。2段組の PDF からの文章のコピー、シナリオの NPC の駒づくり、TRPG『怪談白物語』の GM 用の進行ボード、場面転換のアニメーション、ココフォリアの前景に使う枠、OBS に映すステータスバー、Discord 連動のルームプレートなど。">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="shiki365 のツール置き場">
 <meta property="og:title" content="shiki365 のツール置き場">
@@ -229,12 +229,13 @@
     </ul>
     <ul class="jump" aria-label="このページの中の案内">
       <li><a href="#prep">セッションの準備をする</a></li>
+      <li><a href="#play">セッションを進める</a></li>
       <li><a href="#assets">盤面の素材を作る</a></li>
       <li><a href="#stream">配信画面に映す</a></li>
       <li><a href="#faq">よくある質問</a></li>
       <li><a href="#contact">不具合の報告・感想</a></li>
     </ul>
-    <p class="en-note" lang="en" data-lang-only="ja">Free tools for CCFOLIA and online TRPG / murder-mystery streaming: a reader that copies text from two-column PDFs without mixing the columns, a maker that turns a scenario's NPC data into CCFOLIA pieces, makers for foreground frames and scene-transition animations, and OBS status bars, chat windows and message boxes, plus a small app you download to link OBS with Discord. The browser tools need no sign-up and no install, and nothing you make is uploaded. Tools for making doujinshi (printed self-published books) are on the second tab, and a tool for drawing with an iPad on a Windows PC is on the third. This page and all the browser tools are also in English and Korean (see the language links at the top).</p>
+    <p class="en-note" lang="en" data-lang-only="ja">Free tools for CCFOLIA and online TRPG / murder-mystery streaming: a reader that copies text from two-column PDFs without mixing the columns, a maker that turns a scenario's NPC data into CCFOLIA pieces, a game master's board for the TRPG Kaidan Hakumonogatari, makers for foreground frames and scene-transition animations, and OBS status bars, chat windows and message boxes, plus a small app you download to link OBS with Discord. The browser tools need no sign-up and no install, and nothing you make is uploaded. Tools for making doujinshi (printed self-published books) are on the second tab, and a tool for drawing with an iPad on a Windows PC is on the third. This page and all the browser tools are also in English and Korean (see the language links at the top).</p>
   </div>
 
   <section id="prep" aria-labelledby="prep-title">
@@ -276,6 +277,32 @@
           <div class="actions">
             <a class="btn" href="https://shiki365.github.io/npc-piece-maker/">ツールを開く</a>
             <a class="sub" href="https://github.com/shiki365/npc-piece-maker">ソースコード（GitHub）</a>
+          </div>
+        </div>
+      </li>
+    </ul>
+  </section>
+
+  <section id="play" aria-labelledby="play-title">
+    <h2 id="play-title">セッションを進める</h2>
+    <p class="section-note">セッションの最中に、GM が手元で使うツールです。</p>
+
+    <ul class="tools solo">
+      <li class="tool">
+        <a class="thumb" href="https://shiki365.github.io/hakumonogatari-board/" tabindex="-1" aria-hidden="true">
+          <img src="thumbs/hakumonogatari-board.webp" alt="" width="640" height="336" decoding="async">
+        </a>
+        <div class="tool-body">
+          <h3><a href="https://shiki365.github.io/hakumonogatari-board/">怪談白物語 進行ボード</a></h3>
+          <p class="when"><span>こんなときに</span>TRPG『怪談白物語』の GM をしながら、判定や書き換えた言葉を手元で記録したい</p>
+          <p class="desc">怪談の本文とキーワード、1D6 の判定、恐怖耐久値、勝ち負けをまとめて記録します。PL の指摘が成功すると、本文の言葉がその場で書き換わります。PL に見せる画面も、別の窓に開けます。見本の怪談が 3&nbsp;本入っているので、すぐに試せます。作品のファンが作った非公式のツールで、ルールの説明は入っていません。</p>
+          <dl class="spec">
+            <dt>必要なもの</dt><dd data-i18n>ルールブック（サークルないつお＠おまじなラジオ『<a href="https://omaegagmna.booth.pm/items/816008">TRPGおまじな大饗宴</a>』に収録）</dd>
+            <dt>使う場所</dt><dd>GM の手元（オンラインでも、対面でも）</dd>
+          </dl>
+          <div class="actions">
+            <a class="btn" href="https://shiki365.github.io/hakumonogatari-board/">ツールを開く</a>
+            <a class="sub" href="https://github.com/shiki365/hakumonogatari-board">ソースコード（GitHub）</a>
           </div>
         </div>
       </li>
@@ -413,7 +440,7 @@
 
   <section aria-labelledby="steps-title">
     <h2 id="steps-title">ブラウザのツールの使い方</h2>
-    <p class="section-note">ブラウザで使うツールは、どれもだいたい同じ手順です。在室灯の使い方は、配布ファイルに入っている説明書（README）を見てください。</p>
+    <p class="section-note">ブラウザで使うツールは、どれもだいたい同じ手順です。怪談白物語 進行ボードの使い方は、ツールのページの「使い方」を見てください。在室灯の使い方は、配布ファイルに入っている説明書（README）を見てください。</p>
     <ol class="steps">
       <li><b>ツールを開く</b><span>インストールも会員登録もいりません。</span></li>
       <li><b>ひな形を選んで、色や形を変える</b><span>変えた結果は、その場でプレビューに出ます。（2段組PDFリーダーは、PDF を開きます。NPC駒メーカーは、NPC のデータを貼ります）</span></li>
@@ -440,7 +467,7 @@
       </details>
       <details>
         <summary>作りかけのデザインは残りますか？</summary>
-        <p>NPC駒メーカー・前景フレームメーカー・ステータスバーメーカーは、作業中の内容をブラウザに自動で保存します。次に同じブラウザで開くと続きから始まります。</p>
+        <p>NPC駒メーカー・怪談白物語 進行ボード・前景フレームメーカー・ステータスバーメーカーは、作業中の内容をブラウザに自動で保存します。次に同じブラウザで開くと続きから始まります。</p>
         <p>別のパソコンやブラウザで続けたいときは、ツールの中でプロジェクトファイルを保存し、移った先で読み込んでください。</p>
       </details>
       <details>
@@ -449,7 +476,7 @@
       </details>
       <details>
         <summary>ココフォリアや Discord の公式ツールですか？</summary>
-        <p>いいえ。個人が作った非公式のツールで、ココフォリアや Discord をはじめ、いずれのサービスとも関係ありません。ココフォリアの画面の作りが変わると、ステータスバー・チャットウィンドウ・メッセージボックスの表示が崩れることがあります。NPC駒メーカーは、ココフォリアが公開している貼り付けの形（ベータ版）が変わると、貼れなくなることがあります。</p>
+        <p>いいえ。個人が作った非公式のツールで、ココフォリアや Discord をはじめ、いずれのサービスとも関係ありません。ココフォリアの画面の作りが変わると、ステータスバー・チャットウィンドウ・メッセージボックスの表示が崩れることがあります。NPC駒メーカーは、ココフォリアが公開している貼り付けの形（ベータ版）が変わると、貼れなくなることがあります。怪談白物語 進行ボードも、作品のファンが作ったもので、元の作品のサークルとは関係ありません。</p>
       </details>
       <details>
         <summary>不具合を見つけたとき、要望があるときは？</summary>
@@ -469,7 +496,7 @@
     <ul class="contact">
       <li>
         <h3>ブラウザのツールの不具合</h3>
-        <p>2段組PDFリーダー・NPC駒メーカー・メッセージボックスメーカー・ステータスバーメーカー・チャットウィンドウメーカー・前景フレームメーカー・場面転換素材メーカーで、うまく動かないところを見つけたときに。</p>
+        <p>2段組PDFリーダー・NPC駒メーカー・怪談白物語 進行ボード・メッセージボックスメーカー・ステータスバーメーカー・チャットウィンドウメーカー・前景フレームメーカー・場面転換素材メーカーで、うまく動かないところを見つけたときに。</p>
         <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSdXyHj5EYg-6JEV71orw61fyTTml3Cy9D-BP_EuuMHX6oUNcQ/viewform">報告フォームを開く</a>
       </li>
       <li>
@@ -492,6 +519,7 @@
       <li>
         <h3>BOOTH で支援を受け付けています</h3>
         <p>ツールはこれからも無料で使えます。「役に立った」と思っていただけたら、応援してもらえるとうれしいです。お礼に、ステータスバーメーカーとチャットウィンドウメーカーのデザインのプリセット集をお付けしています。</p>
+        <p>「怪談白物語 進行ボード」は、元の作品の決まりに合わせて非営利で公開しているので、この支援の対象には入れていません。</p>
         <a class="btn" href="https://sabunomisogi.booth.pm/items/8891048">BOOTH で見る</a>
       </li>
     </ul>

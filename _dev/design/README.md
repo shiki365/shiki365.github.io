@@ -178,6 +178,7 @@ node _dev\design\apply.js ..\cover-print-maker --version v1.1
 | キャラクター一括メーカー（公開済み v1.4。手元は `kokofolia-characters`） | 右側のカード、画像の置き場、ココフォリアの盤面の見本、読み取りの表示、ラベルの一覧、一覧と手直し | Node の `_dev/test.js` と `_dev/test-samples.js`（JS は変えていないので ZIP は同じ） | フォルダ名がリポジトリ名と違うので `apply.js ..\kokofolia-characters --extra _dev\design\tool-only\character-batch-maker.css` |
 | NPC駒メーカー（公開済み v1.0。2026-12-23） | コピーの帯、駒の一覧、駒の中身、読み取りの表示、手直し | Node の `_dev/test.js` と `_dev/test-samples.js`、画面は Playwright の `_dev/test-page.js` | コピーの帯が画面に貼りつく（広い画面は上、狭い画面は下）ので、`html` の `scroll-padding` と `body` の下の余白で、Tab キーの移り先が隠れないようにしてある |
 | 2段組PDFリーダー（公開済み v1.1。2026-12-23） | 落とす枠、読む画面（ページの絵、段の境目と読む順の印、段落の当たり判定、透明な文字）、並べて見る、短い知らせ | なし（最初からこのデザインで作った） | ページの絵は PDF の色のまま（ダークでも白い紙）。「並べて見る」は、読む画面の幅（`@container`、600px）で横並びと縦並びが切り替わる。PDF.js を読むので、`file://` では動かない |
+| 怪談白物語 進行ボード（`hakumonogatari-board`。2026-12-31 に公開） | 指摘と判定、恐怖耐久値、キーワード、点数の欄、本文（キーワードの印と書き換え）、PL 用の画面（`?view=pl`） | なし（最初からこのデザインで作った）。画面の検査は Playwright の `_dev/test-page.js` | キーワードの印だけは薄い紫（`--kw-bg` / `--kw-line`）で、差し色とも警告とも見分けがつくようにしてある。PL 用の画面はタブが隠れているので、`page.js` をそのまま当てると止まる（`audit()` だけを使って測る） |
 
 ### 残っていること
 

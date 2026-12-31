@@ -91,8 +91,8 @@ I18n.add("en", {
   "Windows・macOS": "Windows, macOS",
 
   "ブラウザのツールの使い方": "How to use the browser tools",
-  "ブラウザで使うツールは、どれもだいたい同じ手順です。在室灯の使い方は、配布ファイルに入っている説明書（README）を見てください。":
-    "The browser tools all work in much the same way. For Zaishitsutou, see the README in the download.",
+  "ブラウザで使うツールは、どれもだいたい同じ手順です。怪談白物語 進行ボードの使い方は、ツールのページの「使い方」を見てください。在室灯の使い方は、配布ファイルに入っている説明書（README）を見てください。":
+    "The browser tools all work in much the same way. For the Kaidan Hakumonogatari Board, see \"How to use\" on its page. For Zaishitsutou, see the README in the download.",
   "インストールも会員登録もいりません。": "No install and no sign-up.",
   "ひな形を選んで、色や形を変える": "Pick a template and change colors and shapes",
   "変えた結果は、その場でプレビューに出ます。（2段組PDFリーダーは、PDF を開きます。NPC駒メーカーは、NPC のデータを貼ります）":
@@ -112,23 +112,23 @@ I18n.add("en", {
   "読み込んだ画像や入力した内容は、どこかに送られますか？": "Are my images or input sent anywhere?",
   "ブラウザで使うツールでは、送られません。処理はすべて、お使いのブラウザの中だけで行われます。": "Not with the browser tools. Everything happens inside your own browser.",
   "作りかけのデザインは残りますか？": "Is my unfinished work kept?",
-  "NPC駒メーカー・前景フレームメーカー・ステータスバーメーカーは、作業中の内容をブラウザに自動で保存します。次に同じブラウザで開くと続きから始まります。":
-    "The NPC Piece Maker, Foreground Frame Maker and Status Bar Maker save your work in the browser automatically, so you carry on where you left off when you open them again in the same browser.",
+  "NPC駒メーカー・怪談白物語 進行ボード・前景フレームメーカー・ステータスバーメーカーは、作業中の内容をブラウザに自動で保存します。次に同じブラウザで開くと続きから始まります。":
+    "The NPC Piece Maker, Kaidan Hakumonogatari Board, Foreground Frame Maker and Status Bar Maker save your work in the browser automatically, so you carry on where you left off when you open them again in the same browser.",
   "別のパソコンやブラウザで続けたいときは、ツールの中でプロジェクトファイルを保存し、移った先で読み込んでください。":
     "To continue on another computer or browser, save a project file in the tool and open it there.",
   "スマホでも使えますか？": "Can I use them on a phone?",
   "ブラウザで使うツールは設定の項目が多いため、画面の広いパソコンでの利用をおすすめします。": "The browser tools have many settings, so a computer with a wide screen is recommended.",
   "ココフォリアや Discord の公式ツールですか？": "Are these official CCFOLIA or Discord tools?",
-  "いいえ。個人が作った非公式のツールで、ココフォリアや Discord をはじめ、いずれのサービスとも関係ありません。ココフォリアの画面の作りが変わると、ステータスバー・チャットウィンドウ・メッセージボックスの表示が崩れることがあります。NPC駒メーカーは、ココフォリアが公開している貼り付けの形（ベータ版）が変わると、貼れなくなることがあります。":
-    "No. They are unofficial tools made by one person, not connected with CCFOLIA, Discord or any other service. If CCFOLIA's page changes, the status bars, chat windows and message boxes may break. If the paste format that CCFOLIA has published (beta) changes, pieces from the NPC Piece Maker may no longer paste.",
+  "いいえ。個人が作った非公式のツールで、ココフォリアや Discord をはじめ、いずれのサービスとも関係ありません。ココフォリアの画面の作りが変わると、ステータスバー・チャットウィンドウ・メッセージボックスの表示が崩れることがあります。NPC駒メーカーは、ココフォリアが公開している貼り付けの形（ベータ版）が変わると、貼れなくなることがあります。怪談白物語 進行ボードも、作品のファンが作ったもので、元の作品のサークルとは関係ありません。":
+    "No. They are unofficial tools made by one person, not connected with CCFOLIA, Discord or any other service. If CCFOLIA's page changes, the status bars, chat windows and message boxes may break. If the paste format that CCFOLIA has published (beta) changes, pieces from the NPC Piece Maker may no longer paste. The Kaidan Hakumonogatari Board is likewise made by a fan of the game and is not connected with the circle that made it.",
   "不具合を見つけたとき、要望があるときは？": "I found a bug, or I have a request.",
   "このページのいちばん下の「<a href=\"#contact\">不具合の報告・感想</a>」から送れます。どれも匿名で、Google アカウントもいりません。":
     "Use \"<a href=\"#contact\">Bug reports and feedback</a>\" at the bottom of this page. Everything is anonymous, and no Google account is needed.",
 
   "どれも匿名で送れます。Google アカウントもいりません。": "Everything is anonymous, and no Google account is needed. The forms are in Japanese, but you are welcome to write in English.",
   "ブラウザのツールの不具合": "Browser tool bugs",
-  "2段組PDFリーダー・NPC駒メーカー・メッセージボックスメーカー・ステータスバーメーカー・チャットウィンドウメーカー・前景フレームメーカー・場面転換素材メーカーで、うまく動かないところを見つけたときに。":
-    "When something does not work in the Two-Column PDF Reader, NPC Piece Maker, Message Box Maker, Status Bar Maker, Chat Window Maker, Foreground Frame Maker or Scene Transition Maker. Translation errors too.",
+  "2段組PDFリーダー・NPC駒メーカー・怪談白物語 進行ボード・メッセージボックスメーカー・ステータスバーメーカー・チャットウィンドウメーカー・前景フレームメーカー・場面転換素材メーカーで、うまく動かないところを見つけたときに。":
+    "When something does not work in the Two-Column PDF Reader, NPC Piece Maker, Kaidan Hakumonogatari Board, Message Box Maker, Status Bar Maker, Chat Window Maker, Foreground Frame Maker or Scene Transition Maker. Translation errors too.",
   "報告フォームを開く": "Open the report form",
   "在室灯の不具合・動作報告": "Zaishitsutou bugs and reports",
   "うまく動いた報告も大歓迎です。どの環境で動いたかが分かるだけで、とても助かります。": "\"It works\" reports are very welcome too. Just knowing which setup it ran on helps a lot.",
@@ -160,6 +160,18 @@ I18n.add("en", {
   "ブラウザのツールは": "Browser tools:",
   "セッションの準備をする": "Get ready for a session",
   "シナリオの PDF から文章をコピーしたり、NPC をココフォリアの盤面に置ける駒にしたりします。": "Copy text out of scenario PDFs, and turn NPCs into pieces for CCFOLIA's board.",
+  "セッションを進める": "Run a session",
+  "セッションの最中に、GM が手元で使うツールです。": "A tool for the GM to keep at hand during a session.",
+  "怪談白物語 進行ボード": "Kaidan Hakumonogatari Board",
+  "TRPG『怪談白物語』の GM をしながら、判定や書き換えた言葉を手元で記録したい":
+    "Keeping track of rolls and rewritten words while you run the TRPG Kaidan Hakumonogatari",
+  "怪談の本文とキーワード、1D6 の判定、恐怖耐久値、勝ち負けをまとめて記録します。PL の指摘が成功すると、本文の言葉がその場で書き換わります。PL に見せる画面も、別の窓に開けます。見本の怪談が 3 本入っているので、すぐに試せます。作品のファンが作った非公式のツールで、ルールの説明は入っていません。":
+    "Records the ghost story and its keywords, the 1D6 rolls, the fear points and who wins. When a player's correction succeeds, the word is rewritten in the story on the spot. A separate window shows the players only what they may know. Three sample stories are included, so you can try it right away. It is an unofficial tool made by a fan of the game and does not explain the rules.",
+  "ルールブック（サークルないつお＠おまじなラジオ『<a href=\"https://omaegagmna.booth.pm/items/816008\">TRPGおまじな大饗宴</a>』に収録）":
+    "The rulebook (in <a href=\"https://omaegagmna.booth.pm/items/816008\">TRPG Omajina Daikyōen</a> by Circle Naitsuo @ Omajina Radio, in Japanese)",
+  "GM の手元（オンラインでも、対面でも）": "Beside the GM (online or in person)",
+  "「怪談白物語 進行ボード」は、元の作品の決まりに合わせて非営利で公開しているので、この支援の対象には入れていません。":
+    "The Kaidan Hakumonogatari Board is published non-commercially, following the rules of the original game, so it is not part of what this support is for.",
   "盤面の素材を作る": "Materials for the board",
   "配信画面に映す": "Show it on stream",
   "盤面に重ねる枠や、場面を切り替える動く画像を作ります。": "Frames to lay over the board, and animated images for scene changes.",
